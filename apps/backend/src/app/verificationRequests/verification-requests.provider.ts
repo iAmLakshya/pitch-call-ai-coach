@@ -10,7 +10,8 @@ export const VerificationRequestsProvider: Provider = {
   useFactory: (connection: Connection) =>
     connection.model(
       DatabaseModel.verificationRequests,
-      VerificationRequestSchema
+      VerificationRequestSchema,
+      DatabaseModel.verificationRequests
     ),
   inject: [DatabaseProvider.mongoDb],
 };

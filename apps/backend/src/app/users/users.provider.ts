@@ -8,6 +8,6 @@ import { DatabaseProvider } from '../database/database.provider';
 export const UsersProvider: Provider = {
   provide: DatabaseModel.users,
   useFactory: (connection: Connection) =>
-    connection.model(DatabaseModel.users, UserSchema),
+    connection.model(DatabaseModel.users, UserSchema, DatabaseModel.users),
   inject: [DatabaseProvider.mongoDb],
 };

@@ -29,7 +29,7 @@ export class UsersService {
     await this.authService.createUser({
       id: newUser.id,
       email: newUser.email,
-      password: Math.random().toString(36),
+      password: createUserDto.password,
       phoneNumber: newUser.phoneNumber,
       displayName: [
         `${newUser.name.first || ''}`,

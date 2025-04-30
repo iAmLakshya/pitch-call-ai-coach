@@ -1,17 +1,9 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  ParseUUIDPipe,
-  Post,
-  Query,
-} from '@nestjs/common';
-import { UsersService } from './users.service';
 import { PaginationRequest, PaginationResult } from '@/types';
-import { User } from './users.schema';
-import { CreateUserDto } from './users.dto';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { Public } from '../auth/decorators/public.decorator';
+import { CreateUserDto } from './users.dto';
+import { User } from './users.schema';
+import { UsersService } from './users.service';
 
 @Controller('/users')
 export class UsersController {

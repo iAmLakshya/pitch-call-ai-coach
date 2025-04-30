@@ -43,3 +43,18 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  - variable: FIREBASE_ADMIN_PRIVATE_KEY
+    secret: projects/816533483953/secrets/FIREBASE_ADMIN_PRIVATE_KEY
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_ADMIN_CLIENT_EMAIL
+    secret: projects/816533483953/secrets/FIREBASE_ADMIN_CLIENT_EMAIL
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_ADMIN_PROJECT_ID
+    secret: projects/816533483953/secrets/FIREBASE_ADMIN_PROJECT_ID
+    availability:
+      - BUILD
+      - RUNTIME
