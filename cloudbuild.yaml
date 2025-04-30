@@ -28,5 +28,8 @@ substitutions:
   # _IMAGE_NAME: 'my-app'         # Default image name
   # _TAG: 'v1.0.0'               # Default tag
 
+options:
+  logging: CLOUD_LOGGING_ONLY
+
 # Configure the timeout (optional)
 timeout: '1800s'
