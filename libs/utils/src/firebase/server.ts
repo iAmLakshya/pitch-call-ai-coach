@@ -10,14 +10,14 @@ const formatPrivateKey = (key: string | undefined) => {
 // Check if already initialized
 export const getFirebaseAdmin = () => {
   if (!admin.apps.length) {
-    admin.initializeApp({
-      credential: admin.credential.cert({
-        privateKey: formatPrivateKey(process.env['FIREBASE_ADMIN_PRIVATE_KEY']),
-        clientEmail: process.env['FIREBASE_ADMIN_CLIENT_EMAIL'],
-        projectId: process.env['FIREBASE_ADMIN_PROJECT_ID'],
-      }),
-      // Optional: databaseURL: 'https://<DATABASE_NAME>.firebaseio.com',
-    });
+    if (process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT_KEY'])
+      admin.initializeApp({
+        credential: admin.credential.cert(
+          JSON.parse(process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT_KEY'])
+        ),
+      });
+    else admin.initializeApp();
+
     console.log('Firebase Admin Initialized.');
   }
 
