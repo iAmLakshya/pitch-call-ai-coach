@@ -54,7 +54,7 @@ env:
       - BUILD
       - RUNTIME
   - variable: FIREBASE_ADMIN_PROJECT_ID
-    secret: FIREBASE_ADMIN_CLIENT_EMAIL@1
+    secret: FIREBASE_ADMIN_PROJECT_ID@1
     availability:
       - BUILD
       - RUNTIME
