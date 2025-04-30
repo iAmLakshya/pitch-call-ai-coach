@@ -19,7 +19,10 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from '@/ui/sidebar';
 import { NavMain } from './nav-main';
 import { NavProjects } from './nav-projects';
@@ -152,14 +155,27 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { open } = useSidebar();
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <div className={'w-full h-14 px-2 items-center flex text-2xl'}>
+              {open ? (
+                <span>
+                  <strong>Pitchto.</strong>VC
+                </span>
+              ) : (
+                <strong>P</strong>
+              )}
+            </div>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        {/* <NavMain items={data.navMain} />
+        <NavProjects projects={data.projects} /> */}
       </SidebarContent>
       <SidebarFooter>
         <NavUser />

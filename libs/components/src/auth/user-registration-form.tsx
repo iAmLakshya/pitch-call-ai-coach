@@ -184,7 +184,12 @@ export const UserRegistrationForm = () => {
           />
 
           {/* Submit Button */}
-          <Button type="submit" className="w-full">
+          <Button
+            type="submit"
+            className="w-full"
+            loading={loading}
+            disabled={loading || isSubmitting}
+          >
             Submit
           </Button>
         </form>

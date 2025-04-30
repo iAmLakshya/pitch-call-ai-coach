@@ -2,7 +2,7 @@ import { AuthProvider } from '@/contexts/auth.context';
 import { GlobalStyles } from '@/ui/global-styles';
 import { Toaster } from '@/ui/sonner';
 export const metadata = {
-  title: 'Welcome to frontend',
+  title: 'PitchtoVC',
   description: 'Lorem ipsum',
 };
 
