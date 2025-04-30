@@ -39,7 +39,7 @@ env:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_API_BASE_URL
-    value: central1-pitchtovc.cloudfunctions.net
+    value: https://prod-backend-816533483953.europe-west4.run.app
     availability:
       - BUILD
       - RUNTIME
