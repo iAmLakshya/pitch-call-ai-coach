@@ -1,0 +1,4 @@
+pipecatcloud
+pipecat-ai[google,openai,daily,silero]
+# pipecat-ai[openai,google,daily,deepgram,cartesia,silero]
+python-dotenv
