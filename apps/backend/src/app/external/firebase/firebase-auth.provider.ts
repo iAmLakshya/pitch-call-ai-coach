@@ -109,6 +109,10 @@ export class FirebaseAuthProvider implements IAuthProvider {
     await this.firebaseService.getAuth().revokeRefreshTokens(id);
   }
 
+  async deleteUser(id: string): Promise<void> {
+    await this.firebaseService.getAuth().deleteUser(id);
+  }
+
   private mapFirebaseUserToAppUser(userRecord: any): any {
     return {
       id: userRecord.uid,

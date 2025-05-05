@@ -12,13 +12,13 @@ export class UsersService {
     private readonly authService: FirebaseAuthProvider
   ) {}
 
-  public getUserById = async (userId: string): Promise<User> => {
+  public async getUserById(userId: string): Promise<User> {
     const user = await this.usersRepository.findById(userId);
     if (!user) throw new NotFoundException('User not found');
     return user;
-  };
+  }
 
-  public createUser = async (createUserDto: CreateUserDto): Promise<User> => {
+  public async createUser(createUserDto: CreateUserDto): Promise<User> {
     const newUser = await this.usersRepository.create({
       ...createUserDto,
       isEmailVerified: false,
@@ -41,19 +41,19 @@ export class UsersService {
     });
 
     return newUser;
-  };
+  }
 
-  public listUsers = async ({
+  public async listUsers({
     limit,
     page,
-  }: PaginationRequest): Promise<PaginationResult<User>> => {
+  }: PaginationRequest): Promise<PaginationResult<User>> {
     return this.usersRepository.paginate({}, { limit, page });
-  };
+  }
 
-  public validateUserIdentifier = async (
+  public async validateUserIdentifier(
     identifier: string,
     type: IdentifierType
-  ): Promise<User | null> => {
+  ): Promise<User | null> {
     const user = await this.usersRepository.findUserByEmailOrPhoneNumber(
       identifier
     );
@@ -61,5 +61,21 @@ export class UsersService {
       return null;
     }
     return user;
-  };
+  }
+
+  public async deleteUser(userId: string): Promise<{ status: 'success' }> {
+    try {
+      await this.authService.deleteUser(userId);
+    } catch (error) {
+      console.error('Error deleting user from Auth service:', error);
+    }
+
+    try {
+      await this.usersRepository.delete(userId);
+    } catch (error) {
+      console.error('Error deleting user from database:', error);
+    }
+
+    return { status: 'success' };
+  }
 }

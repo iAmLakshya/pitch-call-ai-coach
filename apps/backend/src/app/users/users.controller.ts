@@ -1,5 +1,13 @@
 import { PaginationRequest, PaginationResult } from '@/types';
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { Public } from '../auth/decorators/public.decorator';
 import { CreateUserDto } from './users.dto';
 import { User } from './users.schema';
@@ -27,5 +35,12 @@ export class UsersController {
   @Public()
   public async getUserById(@Param('userId') userId: string): Promise<User> {
     return this.usersService.getUserById(userId);
+  }
+
+  @Delete('/:userId')
+  public async deleteUser(
+    @Param('userId') userId: string
+  ): Promise<{ status: 'success' }> {
+    return this.usersService.deleteUser(userId);
   }
 }

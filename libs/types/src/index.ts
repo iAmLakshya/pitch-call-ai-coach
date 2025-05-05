@@ -4,3 +4,7 @@ export * from './base.interface';
 export * from './users.interface';
 export * from './auth.interface';
 export * from './verification-requests.interface';
+export * from './agent.interface';
+export * from './call.interface';
+export * from './llm.interface';
+export * from './transcription.interface';

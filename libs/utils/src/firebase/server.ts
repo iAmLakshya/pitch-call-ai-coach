@@ -10,10 +10,15 @@ const formatPrivateKey = (key: string | undefined) => {
 // Check if already initialized
 export const getFirebaseAdmin = () => {
   if (!admin.apps.length) {
-    if (process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT_KEY'])
+    if (process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT'])
       admin.initializeApp({
         credential: admin.credential.cert(
-          JSON.parse(process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT_KEY'])
+          JSON.parse(
+            Buffer.from(
+              process.env['FIREBASE_ADMIN_SERVICE_ACCOUNT'],
+              'base64'
+            ).toString('utf-8')
+          )
         ),
       });
     else admin.initializeApp();
