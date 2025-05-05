@@ -1,11 +1,11 @@
-import { ILinkedAccount, Role, UserEntity, UserEntityName } from '@/types';
+import { LinkedAccount, Role, User, UserName } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 import { BaseModel } from '../database/base.model';
 import { createSchema } from '../database/base.schema';
 
 @Schema({ _id: false })
-class UserLinkedAccount implements ILinkedAccount {
+class UserLinkedAccountModel implements LinkedAccount {
   @Prop({ required: true, trim: true })
   providerId: string;
   @Prop({ required: true })
@@ -17,7 +17,7 @@ class UserLinkedAccount implements ILinkedAccount {
 }
 
 @Schema({ _id: false })
-class UserName implements UserEntityName {
+class UserNameModel implements UserName {
   @Prop({ trim: true })
   first?: string;
   @Prop({ trim: true })
@@ -27,11 +27,11 @@ class UserName implements UserEntityName {
 }
 
 @Schema({ timestamps: true })
-export class User extends BaseModel implements UserEntity {
+export class UserModel extends BaseModel implements User {
   @Prop({ enum: Role, type: String })
   role?: Role;
 
-  @Prop({ required: true, type: UserName })
+  @Prop({ required: true, type: UserNameModel })
   name: UserName;
 
   @Prop({
@@ -49,10 +49,10 @@ export class User extends BaseModel implements UserEntity {
   @Prop({ default: false, type: Boolean })
   isEmailVerified: boolean;
 
-  @Prop({ default: [], type: [UserLinkedAccount] })
-  linkedAccounts: UserLinkedAccount[];
+  @Prop({ default: [], type: [UserLinkedAccountModel] })
+  linkedAccounts: UserLinkedAccountModel[];
 }
 
-export type UserDocument = User & Document;
+export type UserDocument = UserModel & Document;
 
-export const UserSchema = createSchema(User);
+export const UserSchema = createSchema(UserModel);

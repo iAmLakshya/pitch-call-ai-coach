@@ -2,13 +2,14 @@ import { Inject, Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { BaseRepository } from '../database/base.repository';
 import { DatabaseModel } from '../database/database.models';
-import { User } from './users.schema';
+import { UserModel } from './users.schema';
+import { User } from '@/types';
 
 @Injectable()
-export class UsersRepository extends BaseRepository<User> {
+export class UsersRepository extends BaseRepository<UserModel> {
   constructor(
     @Inject(DatabaseModel.users)
-    selectedModel: Model<User>
+    selectedModel: Model<UserModel>
   ) {
     super(selectedModel);
   }

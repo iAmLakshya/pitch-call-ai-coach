@@ -1,4 +1,4 @@
-import { PaginationRequest, PaginationResult } from '@/types';
+import { PaginationRequest, PaginationResult, User } from '@/types';
 import {
   Body,
   Controller,
@@ -10,7 +10,6 @@ import {
 } from '@nestjs/common';
 import { Public } from '../auth/decorators/public.decorator';
 import { CreateUserDto } from './users.dto';
-import { User } from './users.schema';
 import { UsersService } from './users.service';
 
 @Controller('/users')

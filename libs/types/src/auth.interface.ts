@@ -1,4 +1,4 @@
-import { UserEntity, UserEntityName } from './users.interface';
+import { User, UserName } from './users.interface';
 
 export enum IdentifierType {
   EMAIL = 'email',
@@ -22,11 +22,11 @@ export interface IdentifierValidationResponse {
 
 export interface UserRegistrationRequest {
   email: string;
-  name: UserEntityName;
+  name: UserName;
   password: string;
 }
 export interface SuccessfulRegistrationResponse {
-  user: UserEntity;
+  user: User;
 
   // Token to allow client to request a JWT
   customToken: string;

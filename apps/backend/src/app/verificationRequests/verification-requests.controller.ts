@@ -2,7 +2,7 @@ import { Body, Controller, Param, Post } from '@nestjs/common';
 import { VerificationRequestsService } from './verification-requests.service';
 import { Public } from '../auth/decorators/public.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import { UserEntity } from '@/types';
+import { User } from '@/types';
 import {
   AttemptVerificationDto,
   CreateVerificationRequestDto,
@@ -19,7 +19,7 @@ export class VerificationRequestsController {
   @Post()
   @Public()
   public async createVerificationRequest(
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: User,
     @Body() createVerificationRequestBody: CreateVerificationRequestDto
   ) {
     return this.verificationRequestsService.createVerificationRequest({

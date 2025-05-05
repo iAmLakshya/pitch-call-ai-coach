@@ -1,9 +1,13 @@
-import { IdentifierType, PaginationRequest, PaginationResult } from '@/types';
+import {
+  IdentifierType,
+  PaginationRequest,
+  PaginationResult,
+  User,
+} from '@/types';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FirebaseAuthProvider } from '../external/firebase/firebase-auth.provider';
 import { CreateUserDto } from './users.dto';
 import { UsersRepository } from './users.repository';
-import { User } from './users.schema';
 
 @Injectable()
 export class UsersService {

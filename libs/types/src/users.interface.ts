@@ -6,19 +6,19 @@ export enum Role {
   INVESTOR = 'investor',
 }
 
-export interface ILinkedAccount extends BaseEntity {
+export interface LinkedAccount {
   provider: string;
   providerId: string;
   createdAt: Date;
 }
 
-export interface UserEntityName {
+export interface UserName {
   first?: string;
   middle?: string;
   last: string;
 }
-export interface UserEntity extends BaseEntity {
-  name: UserEntityName;
+export interface User extends BaseEntity {
+  name: UserName;
   email: string;
   phoneNumber?: string;
 
