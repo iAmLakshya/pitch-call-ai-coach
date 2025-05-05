@@ -6,12 +6,12 @@ import {
 } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
-import { BaseEntity } from '../database/base.entity';
+import { BaseModel } from '../database/base.model';
 import { createSchema } from '../database/base.schema';
 
 @Schema({ timestamps: true })
 export class VerificationRequest
-  extends BaseEntity
+  extends BaseModel
   implements VerificationRequestEntity
 {
   @Prop({})

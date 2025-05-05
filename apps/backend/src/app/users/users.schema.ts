@@ -1,8 +1,8 @@
-import { ILinkedAccount, UserEntity, UserEntityName, Role } from '@/types';
+import { ILinkedAccount, Role, UserEntity, UserEntityName } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
+import { BaseModel } from '../database/base.model';
 import { createSchema } from '../database/base.schema';
-import { BaseEntity } from '../database/base.entity';
 
 @Schema({ _id: false })
 class UserLinkedAccount implements ILinkedAccount {
@@ -27,7 +27,7 @@ class UserName implements UserEntityName {
 }
 
 @Schema({ timestamps: true })
-export class User extends BaseEntity implements UserEntity {
+export class User extends BaseModel implements UserEntity {
   @Prop({ enum: Role, type: String })
   role?: Role;
 
