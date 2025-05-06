@@ -1,0 +1,57 @@
+import {
+  Call,
+  CallEvent,
+  CallServiceProvider,
+  CallServiceProviderPlatform,
+  CallStatus,
+} from '@/types';
+import { Prop, Schema } from '@nestjs/mongoose';
+import mongoose, { Document } from 'mongoose';
+import { BaseModel } from '../database/base.model';
+import { createSchema } from '../database/base.schema';
+
+@Schema({ _id: false })
+export class CallServiceProviderModel implements CallServiceProvider {
+  @Prop({ required: true, type: String, enum: CallServiceProviderPlatform })
+  platform: CallServiceProviderPlatform;
+
+  @Prop({ required: true, type: String })
+  roomUrl: string;
+
+  @Prop({ required: true, type: String })
+  roomToken: string;
+}
+
+@Schema({ _id: false })
+export class CallEventModel implements CallEvent {
+  @Prop({ required: true, type: String })
+  event: string;
+
+  @Prop({ required: false, type: mongoose.Schema.Types.Mixed })
+  data?: any;
+
+  @Prop({ required: true, type: mongoose.Schema.Types.Date })
+  createdAt: Date;
+}
+
+@Schema({ timestamps: true })
+export class CallModel extends BaseModel implements Call {
+  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  agentId: string;
+
+  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  userId: string;
+
+  @Prop({ type: CallServiceProviderModel, required: true })
+  serviceProvider: CallServiceProviderModel;
+
+  @Prop({ enum: CallStatus, default: CallStatus.PENDING, type: String })
+  status: CallStatus;
+
+  @Prop({ type: [CallEventModel], default: [] })
+  events: CallEventModel[];
+}
+
+export type callDocument = CallModel & Document;
+
+export const CallSchema = createSchema(CallModel);

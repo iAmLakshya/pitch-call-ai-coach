@@ -1,4 +1,7 @@
 export class DatabaseModel {
   public static readonly users = 'users';
   public static readonly verificationRequests = 'verificationRequests';
+  public static readonly agents = 'agents';
+  public static readonly calls = 'calls';
+  public static readonly transcriptions = 'transcriptions';
 }
