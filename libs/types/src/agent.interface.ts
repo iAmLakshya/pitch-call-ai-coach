@@ -3,13 +3,25 @@ import { LLMProvider } from './llm.interface';
 
 export interface AgentVoice {
   voiceId: string;
-  provider: LLMProvider;
+  llmProvider: LLMProvider;
+}
+
+export interface AgentProvider {
+  botId: string;
+  voice: AgentVoice;
+  prompt: string;
+}
+
+export enum AgentStatus {
+  ACTIVE = 'active',
+  DISABLED = 'disabled',
 }
 export interface Agent extends BaseEntity {
   name: string;
   description: string;
-  displayImage: string;
+  displayImage: string | null;
 
-  voice: AgentVoice;
-  prompt: string;
+  provider: AgentProvider;
+
+  status: AgentStatus;
 }

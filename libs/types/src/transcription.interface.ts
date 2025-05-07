@@ -1,7 +1,7 @@
 import { BaseEntity } from './base.interface';
 import { LLMRole } from './llm.interface';
 
-export interface TranscriptionRecord extends BaseEntity {
+export interface Transcription extends BaseEntity {
   agentId: string;
   callId: string;
   role: LLMRole;

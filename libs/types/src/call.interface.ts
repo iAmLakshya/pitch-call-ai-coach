@@ -9,7 +9,7 @@ export enum CallStatus {
 export interface CallEvent {
   event: string;
   data?: any;
-  timestamp: number;
+  createdAt: Date;
 }
 
 export enum CallServiceProviderPlatform {
@@ -17,14 +17,19 @@ export enum CallServiceProviderPlatform {
 }
 
 export interface CallServiceProvider {
-  platform: CallServiceProviderPlatform;
+  servicePlatform: CallServiceProviderPlatform;
   roomUrl: string;
   roomToken: string;
 }
 
+export enum CallPlatform {
+  WEB = 'web',
+  TELEPHONY = 'telephony',
+}
 export interface Call extends BaseEntity {
   agentId: string;
   userId: string;
+  platform: CallPlatform;
 
   serviceProvider: CallServiceProvider;
 
