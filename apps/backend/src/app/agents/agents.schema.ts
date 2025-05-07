@@ -1,4 +1,10 @@
-import { Agent, AgentProvider, AgentVoice, LLMProvider } from '@/types';
+import {
+  Agent,
+  AgentProvider,
+  AgentStatus,
+  AgentVoice,
+  LLMProvider,
+} from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 import { BaseModel } from '../database/base.model';
@@ -37,6 +43,9 @@ export class AgentModel extends BaseModel implements Agent {
 
   @Prop({ required: true, type: AgentProviderModel })
   provider: AgentProviderModel;
+
+  @Prop({ required: true, type: String, enum: AgentStatus })
+  status: AgentStatus;
 }
 
 export type AgentDocument = AgentModel & Document;

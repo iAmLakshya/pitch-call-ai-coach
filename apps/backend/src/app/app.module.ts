@@ -7,6 +7,13 @@ import { AgentsModule } from './agents/agents.module';
 import { CallsModule } from './calls/calls.module';
 import { TranscriptionsModule } from './transcriptions/transcriptions.module';
 
+/**
+ * PRE-LAUNCH TODO:
+ * - [ ] Add role guard to all routes
+ * - [ ] Add rate limiter
+ * - [ ] Add GRC
+ * - [ ] Omit provider in agent response
+ */
 @Module({
   imports: [
     AuthModule,

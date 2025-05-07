@@ -3,6 +3,8 @@ import { Model } from 'mongoose';
 import { BaseRepository } from '../database/base.repository';
 import { DatabaseModel } from '../database/database.models';
 import { CallModel } from './calls.schema';
+import { CreateCallEventDto } from './calls.dto';
+import { Call } from '@/types';
 
 @Injectable()
 export class CallsRepository extends BaseRepository<CallModel> {
@@ -11,5 +13,20 @@ export class CallsRepository extends BaseRepository<CallModel> {
     selectedModel: Model<CallModel>
   ) {
     super(selectedModel);
+  }
+
+  public async insertCallEvent(
+    callId: string,
+    { event, data }: CreateCallEventDto
+  ): Promise<Call> {
+    return this.update(callId, {
+      $addToSet: {
+        events: {
+          event,
+          data,
+          createdAt: new Date(),
+        },
+      },
+    });
   }
 }

@@ -1,6 +1,7 @@
 import {
   Call,
   CallEvent,
+  CallPlatform,
   CallServiceProvider,
   CallServiceProviderPlatform,
   CallStatus,
@@ -13,7 +14,7 @@ import { createSchema } from '../database/base.schema';
 @Schema({ _id: false })
 export class CallServiceProviderModel implements CallServiceProvider {
   @Prop({ required: true, type: String, enum: CallServiceProviderPlatform })
-  platform: CallServiceProviderPlatform;
+  servicePlatform: CallServiceProviderPlatform;
 
   @Prop({ required: true, type: String })
   roomUrl: string;
@@ -41,6 +42,9 @@ export class CallModel extends BaseModel implements Call {
 
   @Prop({ required: true, type: mongoose.Schema.Types.UUID })
   userId: string;
+
+  @Prop({ required: true, type: String, enum: CallPlatform })
+  platform: CallPlatform;
 
   @Prop({ type: CallServiceProviderModel, required: true })
   serviceProvider: CallServiceProviderModel;
