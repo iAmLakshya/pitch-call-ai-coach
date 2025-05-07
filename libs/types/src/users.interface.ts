@@ -17,12 +17,17 @@ export interface UserName {
   middle?: string;
   last: string;
 }
+
+export enum UserStatus {
+  ACTIVE = 'active',
+  DISABLED = 'disabled',
+}
 export interface User extends BaseEntity {
   name: UserName;
   email: string;
   phoneNumber?: string;
 
   isEmailVerified: boolean;
-
+  status: UserStatus;
   role?: Role;
 }

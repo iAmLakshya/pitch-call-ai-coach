@@ -1,11 +1,13 @@
 import { LLMRole } from '@/types';
-import { IsEnum, IsString, IsUUID } from '@nestjs/class-validator';
+import {
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from '@nestjs/class-validator';
 
 export class CreateTranscriptionDto {
-  @IsUUID()
-  agentId: string;
-
-  @IsUUID()
+  @IsString()
   callId: string;
 
   @IsEnum(LLMRole)
@@ -13,4 +15,8 @@ export class CreateTranscriptionDto {
 
   @IsString()
   content: string;
+
+  @IsNumber()
+  @IsOptional()
+  createdAt?: Date;
 }

@@ -48,3 +48,4 @@ out
 .nx
 
 service-account.*
+*.service-account.*

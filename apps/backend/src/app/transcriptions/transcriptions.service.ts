@@ -1,12 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { TranscriptionsRepository } from './transcriptions.repository';
 import { PaginationRequest, PaginationResult, Transcription } from '@/types';
+import { Injectable } from '@nestjs/common';
+import { CallsService } from '../calls/calls.service';
 import { CreateTranscriptionDto } from './transcriptions.dto';
+import { TranscriptionsRepository } from './transcriptions.repository';
 
 @Injectable()
 export class TranscriptionsService {
   constructor(
-    private readonly transcriptionsRepository: TranscriptionsRepository
+    private readonly transcriptionsRepository: TranscriptionsRepository,
+    private readonly callsService: CallsService
   ) {}
 
   public async getTranscriptionById(
@@ -26,6 +28,13 @@ export class TranscriptionsService {
   public async createTranscription(
     payload: CreateTranscriptionDto
   ): Promise<Transcription> {
-    return this.transcriptionsRepository.create(payload);
+    //  validate callId
+    const call = await this.callsService.getCallById(payload.callId);
+
+    return this.transcriptionsRepository.create({
+      ...payload,
+      agentId: call.agentId,
+      userId: call.userId,
+    });
   }
 }

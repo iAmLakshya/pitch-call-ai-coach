@@ -5,13 +5,12 @@ import {
   IsObject,
   IsOptional,
   IsString,
-  IsUUID,
 } from '@nestjs/class-validator';
 
 export class CreateCallDto {
-  @IsUUID()
+  @IsString()
   agentId: string;
-  @IsUUID()
+  @IsString()
   userId: string;
 }
 

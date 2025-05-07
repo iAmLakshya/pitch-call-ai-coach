@@ -1,4 +1,4 @@
-import { LinkedAccount, Role, User, UserName } from '@/types';
+import { LinkedAccount, Role, User, UserName, UserStatus } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 import { BaseModel } from '../database/base.model';
@@ -33,6 +33,9 @@ export class UserModel extends BaseModel implements User {
 
   @Prop({ required: true, type: UserNameModel })
   name: UserName;
+
+  @Prop({ required: true, type: String, enum: UserStatus })
+  status: UserStatus;
 
   @Prop({
     required: true,

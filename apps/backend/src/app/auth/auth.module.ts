@@ -7,12 +7,14 @@ import { RolesGuard } from './guards/roles.guard';
 import { PermissionsGuard } from './guards/permissions.guard';
 import { FirebaseModule } from '../external/firebase/firebase.module';
 import { UsersModule } from '../users/users.module';
+import { ApiKeyGuard } from './guards/api-key.guard';
 
 @Module({
   imports: [FirebaseModule.register(), UsersModule],
   controllers: [AuthController],
   providers: [
     AuthService,
+    ApiKeyGuard,
     // Global JWT authentication guard
     {
       provide: APP_GUARD,

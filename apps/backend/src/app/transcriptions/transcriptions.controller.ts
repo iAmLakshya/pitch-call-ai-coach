@@ -2,12 +2,14 @@ import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { TranscriptionsService } from './transcriptions.service';
 import { CreateTranscriptionDto } from './transcriptions.dto';
 import { PaginationRequest, PaginationResult, Transcription } from '@/types';
+import { ApiOnly } from '../auth/decorators/api-only.decorator';
 
 @Controller('/transcriptions')
 export class TranscriptionsController {
   constructor(private readonly transcriptionsService: TranscriptionsService) {}
 
   @Post('/')
+  @ApiOnly()
   public async createTranscriptions(
     @Body() body: CreateTranscriptionDto
   ): Promise<Transcription> {

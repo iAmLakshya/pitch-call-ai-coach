@@ -6,10 +6,12 @@ import { createSchema } from '../database/base.schema';
 
 @Schema({ timestamps: true })
 export class TranscriptionModel extends BaseModel implements Transcription {
-  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  @Prop({ required: true, type: mongoose.Schema.Types.ObjectId })
   agentId: string;
-  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  @Prop({ required: true, type: mongoose.Schema.Types.ObjectId })
   callId: string;
+  @Prop({ required: true, type: mongoose.Schema.Types.ObjectId })
+  userId: string;
   @Prop({ required: true, type: String, enum: LLMRole })
   role: LLMRole;
   @Prop({ required: true, type: String })

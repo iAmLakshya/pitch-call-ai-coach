@@ -6,6 +6,7 @@ import {
   IsOptional,
   IsString,
   ValidateNested,
+  IsDefined,
 } from '@nestjs/class-validator';
 
 class AgentVoiceDto {
@@ -22,6 +23,7 @@ class AgentProviderDto {
   botId: string;
 
   @Type(() => AgentVoiceDto)
+  @IsDefined()
   @ValidateNested()
   voice: AgentVoiceDto;
 
@@ -43,7 +45,8 @@ export class CreateAgentDto {
   @IsOptional()
   displayImage?: string;
 
-  @Type(() => AgentProviderDto)
   @ValidateNested()
+  @IsDefined()
+  @Type(() => AgentProviderDto)
   provider: AgentProviderDto;
 }

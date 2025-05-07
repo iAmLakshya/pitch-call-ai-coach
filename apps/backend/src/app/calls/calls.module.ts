@@ -4,9 +4,11 @@ import { CallsController } from './calls.controller';
 import { CallsProvider } from './calls.provider';
 import { CallsRepository } from './calls.repository';
 import { CallsService } from './calls.service';
+import { UsersModule } from '../users/users.module';
+import { AgentsModule } from '../agents/agents.module';
 
 @Module({
-  imports: [TranscriptionsModule],
+  imports: [TranscriptionsModule, UsersModule, AgentsModule],
   controllers: [CallsController],
   providers: [CallsService, CallsRepository, CallsProvider],
   exports: [CallsService, CallsRepository],

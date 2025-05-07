@@ -8,6 +8,7 @@ import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
 import { FirebaseAuthProvider } from '../../external/firebase/firebase-auth.provider';
+import { IS_API_ONLY_KEY } from '../decorators/api-only.decorator';
 
 @Injectable()
 export class JwtGuard implements CanActivate {
@@ -26,8 +27,20 @@ export class JwtGuard implements CanActivate {
       context.getClass(),
     ]);
 
+    const isApiOnly = this.reflector.getAllAndOverride<boolean>(
+      IS_API_ONLY_KEY,
+      [context.getHandler(), context.getClass()]
+    );
+
     if (isPublic) {
       // this.logger.debug('Route is public, skipping authentication');
+      return true;
+    }
+
+    // Check if route is marked as API-only
+    if (isApiOnly) {
+      // this.logger.debug('Route is API-only, validating API key');
+      // Request will be validated using API key guard
       return true;
     }
 

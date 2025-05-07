@@ -37,10 +37,10 @@ export class CallEventModel implements CallEvent {
 
 @Schema({ timestamps: true })
 export class CallModel extends BaseModel implements Call {
-  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  @Prop({ required: true, type: mongoose.Schema.Types.ObjectId })
   agentId: string;
 
-  @Prop({ required: true, type: mongoose.Schema.Types.UUID })
+  @Prop({ required: true, type: mongoose.Schema.Types.ObjectId })
   userId: string;
 
   @Prop({ required: true, type: String, enum: CallPlatform })

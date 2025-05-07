@@ -3,6 +3,7 @@ import {
   PaginationRequest,
   PaginationResult,
   User,
+  UserStatus,
 } from '@/types';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FirebaseAuthProvider } from '../external/firebase/firebase-auth.provider';
@@ -27,6 +28,7 @@ export class UsersService {
       ...createUserDto,
       isEmailVerified: false,
       linkedAccounts: [],
+      status: UserStatus.ACTIVE,
     });
 
     // Create user in Firebase Auth
