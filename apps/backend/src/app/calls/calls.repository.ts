@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Model } from 'mongoose';
+import mongoose, { Model } from 'mongoose';
 import { BaseRepository } from '../database/base.repository';
 import { DatabaseModel } from '../database/database.models';
 import { CallModel } from './calls.schema';
@@ -28,5 +28,9 @@ export class CallsRepository extends BaseRepository<CallModel> {
         },
       },
     });
+  }
+
+  public async generateCallId(): Promise<string> {
+    return new mongoose.Types.ObjectId().toString();
   }
 }

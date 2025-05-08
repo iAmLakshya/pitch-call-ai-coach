@@ -6,9 +6,10 @@ import { CallsRepository } from './calls.repository';
 import { CallsService } from './calls.service';
 import { UsersModule } from '../users/users.module';
 import { AgentsModule } from '../agents/agents.module';
+import { PipecatModule } from '../external/pipecat/pipecat.module';
 
 @Module({
-  imports: [TranscriptionsModule, UsersModule, AgentsModule],
+  imports: [TranscriptionsModule, UsersModule, AgentsModule, PipecatModule],
   controllers: [CallsController],
   providers: [CallsService, CallsRepository, CallsProvider],
   exports: [CallsService, CallsRepository],

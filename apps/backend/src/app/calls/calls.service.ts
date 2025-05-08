@@ -1,26 +1,26 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { CallsRepository } from './calls.repository';
-import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import {
   AgentStatus,
   Call,
   CallPlatform,
-  CallServiceProvider,
-  CallServiceProviderPlatform,
   CallStatus,
   PaginationRequest,
   PaginationResult,
   UserStatus,
 } from '@/types';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { AgentsService } from '../agents/agents.service';
 import { UsersService } from '../users/users.service';
+import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
+import { CallsRepository } from './calls.repository';
+import { PipecatCloudProvider } from '../external/pipecat/pipecat-cloud.provider';
 
 @Injectable()
 export class CallsService {
   constructor(
     private readonly callsRepository: CallsRepository,
     private readonly agentsService: AgentsService,
-    private readonly usersService: UsersService
+    private readonly usersService: UsersService,
+    private readonly callPlatformService: PipecatCloudProvider
   ) {}
 
   public async createCall(payload: CreateCallDto): Promise<Call> {
@@ -34,14 +34,20 @@ export class CallsService {
     if (user?.status !== UserStatus.ACTIVE)
       throw new BadRequestException('User is not active');
 
-    // TODO: Start agent process
-    const serviceProvider: CallServiceProvider = {
-      roomToken: 'token',
-      roomUrl: 'url',
-      servicePlatform: CallServiceProviderPlatform.DAILY,
-    };
+    const callId = await this.callsRepository.generateCallId();
+
+    // Start agent process
+    const serviceProvider = await this.callPlatformService.startSession(
+      agent.provider.botId,
+      {
+        callId,
+        prompt: agent.provider.prompt,
+        voiceId: agent.provider.voice.voiceId,
+      }
+    );
 
     return this.callsRepository.create({
+      id: callId,
       agentId: payload.agentId,
       userId: payload.userId,
       platform: CallPlatform.WEB,
@@ -58,8 +64,9 @@ export class CallsService {
   public async listCalls({
     limit,
     page,
+    filter,
   }: PaginationRequest): Promise<PaginationResult<Call>> {
-    return this.callsRepository.paginate({}, { limit, page });
+    return this.callsRepository.paginate(filter, { limit, page });
   }
 
   public async createCallEvent(
