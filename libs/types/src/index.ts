@@ -9,3 +9,4 @@ export * from './call.interface';
 export * from './llm.interface';
 export * from './transcription.interface';
 export * from './call-platform-service.interface';
+export * from './api-client.interface';
