@@ -6,6 +6,7 @@ import { VerificationRequestsModule } from './verificationRequests/verification-
 import { AgentsModule } from './agents/agents.module';
 import { CallsModule } from './calls/calls.module';
 import { TranscriptionsModule } from './transcriptions/transcriptions.module';
+import { MeModule } from './me/me.module';
 
 /**
  * PRE-LAUNCH TODO:
@@ -23,6 +24,7 @@ import { TranscriptionsModule } from './transcriptions/transcriptions.module';
     AgentsModule,
     CallsModule,
     TranscriptionsModule,
+    MeModule,
   ],
 })
 export class AppModule {}
