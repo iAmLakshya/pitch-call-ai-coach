@@ -1,3 +1,4 @@
+import { Agent } from './agent.interface';
 import { BaseEntity } from './base.interface';
 
 export enum CallStatus {
@@ -35,4 +36,13 @@ export interface Call extends BaseEntity {
 
   status: CallStatus;
   events: CallEvent[];
+}
+
+export interface RTVIConnectResponse {
+  room_url: string;
+  token: string;
+}
+
+export interface UserCallDetails extends Call {
+  agent: Omit<Agent, 'provider'>;
 }

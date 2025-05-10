@@ -73,4 +73,14 @@ export class CallsController {
       },
     });
   }
+
+  @Post('/:callId/rtvi/connect')
+  public async RTVICallConnect(@Param('callId') callId: string) {
+    return this.callsService.RTVICallConnect(callId);
+  }
+
+  @Post('/:callId/rtvi/action')
+  public async RTVICallAction(@Param('callId') callId: string, @Body() body) {
+    return this.callsService.RTVICallAction(callId, body);
+  }
 }

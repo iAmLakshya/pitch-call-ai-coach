@@ -5,9 +5,14 @@ import {
   CallStatus,
   PaginationRequest,
   PaginationResult,
+  RTVIConnectResponse,
   UserStatus,
 } from '@/types';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { AgentsService } from '../agents/agents.service';
 import { UsersService } from '../users/users.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
@@ -81,5 +86,20 @@ export class CallsService {
     payload: UpdateCallDto
   ): Promise<Call> {
     return this.callsRepository.update(callId, { ...payload });
+  }
+
+  public async RTVICallConnect(callId: string): Promise<RTVIConnectResponse> {
+    const call = await this.callsRepository.findById(callId);
+    if (!(call.serviceProvider?.roomToken && call.serviceProvider?.roomToken))
+      throw new InternalServerErrorException('Call was not started');
+    return {
+      token: call.serviceProvider.roomToken,
+      room_url: call.serviceProvider.roomUrl,
+    };
+  }
+
+  public async RTVICallAction(callId: string, payload): Promise<void> {
+    console.log(callId, payload);
+    return;
   }
 }

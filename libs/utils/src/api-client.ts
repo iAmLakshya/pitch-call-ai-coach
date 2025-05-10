@@ -10,6 +10,9 @@ import {
   HttpMethod,
   RequestConfig,
 } from '@/types';
+
+import { getFirebaseClientAuth } from './firebase/client';
+
 export class ApiClient {
   private axiosInstance: AxiosInstance;
   private config: ApiClientConfig;
@@ -36,7 +39,7 @@ export class ApiClient {
     };
 
     this.axiosInstance = axios.create({
-      baseURL: this.config.baseURL,
+      baseURL: `${this.config.baseURL}/${this.config.apiVersion}`,
       timeout: this.config.timeout,
       headers: {
         'Content-Type': 'application/json',
@@ -183,25 +186,27 @@ export class ApiClient {
 
     // Handle both string endpoints and endpoint objects
     let url: string;
-    let baseURL: string | undefined = this.config.baseURL;
+    let baseURL:
+      | string
+      | undefined = `${this.config.baseURL}/${this.config.apiVersion}`;
 
     if (typeof endpoint === 'string') {
       url = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
     } else {
       url = endpoint.url.startsWith('/') ? endpoint.url : `/${endpoint.url}`;
       if (endpoint.baseURL) {
-        baseURL = endpoint.baseURL;
+        baseURL = `${endpoint.baseURL}/${endpoint.version}`;
       }
 
       // Add version to headers if provided in endpoint or use default
       if (endpoint.version && !headers['x-api-version']) {
-        headers['x-api-version'] = endpoint.version;
+        headers['x-version'] = endpoint.version;
       }
     }
 
     // Add default API version if not overridden
-    if (!headers['x-api-version'] && this.config.apiVersion) {
-      headers['x-api-version'] = this.config.apiVersion;
+    if (!headers['x-version'] && this.config.apiVersion) {
+      headers['x-version'] = this.config.apiVersion;
     }
 
     return {
@@ -337,7 +342,7 @@ export const createApiClient = (config: ApiClientConfig): ApiClient => {
 const getAuthConfig = (): AuthOptions => {
   return {
     // Priority order: First try context, then cookies, then localStorage
-    sources: ['localStorage'],
+    sources: ['custom'],
 
     // LocalStorage key (fallback)
     localStorageKey: 'auth_token',
@@ -348,14 +353,17 @@ const getAuthConfig = (): AuthOptions => {
     // },
 
     // Custom function for any other token source
-    getCustomToken: async () => {
+    getCustomToken: async (): Promise<string | null> => {
       // Example: Get token from secure storage or external service
       // or implement refresh token logic here
+      if (typeof window === 'undefined') return null;
       try {
         // Maybe call a refresh token endpoint if needed
         // const refreshResponse = await fetch('/api/auth/refresh', ...);
         // return refreshResponse.json().then(data => data.token);
-        return null;
+        return (
+          (await getFirebaseClientAuth().currentUser?.getIdToken()) || null
+        );
       } catch (error) {
         console.error('Failed to refresh token:', error);
         return null;

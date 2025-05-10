@@ -1,4 +1,5 @@
 import { UserGreeting } from '@/components/user-greeting';
+import { VcAgentList } from '@/components/vc-agents';
 
 const DashboardHomePage = () => {
   return (
@@ -12,6 +13,9 @@ const DashboardHomePage = () => {
           <div className="aspect-video rounded-xl bg-muted/50" />
           <div className="aspect-video rounded-xl bg-muted/50" />
           <div className="aspect-video rounded-xl bg-muted/50" />
+        </div>
+        <div>
+          <VcAgentList />
         </div>
         <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
       </div>

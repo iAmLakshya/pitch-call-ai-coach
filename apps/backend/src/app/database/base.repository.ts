@@ -1,4 +1,4 @@
-import { PaginationOptions, PaginationResult } from '@/types'; // Assuming these types are defined elsewhere
+import { PaginationOptions, PaginationResult } from '@/types';
 import {
   BadRequestException,
   ConflictException,
@@ -17,7 +17,6 @@ export abstract class BaseRepository<T> {
   protected readonly model: Model<T>;
 
   constructor(protected selectedModel: Model<T>) {
-    // This check is good practice for abstract base classes
     if (new.target === BaseRepository) {
       throw new TypeError('Cannot construct BaseRepository instances directly');
     }
@@ -26,36 +25,64 @@ export abstract class BaseRepository<T> {
     }
     this.model = selectedModel;
   }
+
+  /**
+   * Converts a Mongoose document to a plain JavaScript object
+   * @param doc - Mongoose document or array of documents
+   * @returns Plain JavaScript object or array of objects
+   */
+  protected toObject<D>(doc: D): D {
+    if (!doc) return doc as any;
+
+    if (Array.isArray(doc)) {
+      return doc.map((item) => this.toObject(item)) as any;
+    }
+
+    if (doc && typeof (doc as any).toObject === 'function') {
+      // Remove MongoDB/Mongoose specific fields
+      const object = (doc as any).toObject({ getters: true });
+
+      // Convert MongoDB ObjectId to string for the id field
+      if (object._id) {
+        object.id = object._id.toString();
+        delete object._id;
+      }
+
+      // Remove version key
+      if (object.__v !== undefined) {
+        delete object.__v;
+      }
+
+      return object;
+    }
+
+    return doc as any;
+  }
+
   protected handleMongoError(error, context: string): never {
     const prefix = `${this.model.modelName}(${context}): `;
 
-    // 1. Duplicate Key Error (MongoServerError code 11000)
     if (error.code === 11000) {
-      // Extract duplicate key information if possible (may vary slightly based on driver version)
       const keys = error.keyValue
         ? Object.keys(error.keyValue).join(', ')
         : 'unique field(s)';
       throw new ConflictException(`${prefix}Duplicate key error for ${keys}.`);
     }
 
-    // 2. Mongoose Validation Error
     if (error instanceof MongooseError.ValidationError) {
-      // Extract specific validation messages
       const messages = Object.values(error.errors)
         .map((e) => e.message)
         .join(', ');
       throw new BadRequestException(`${prefix}Validation failed: ${messages}`);
     }
 
-    // 3. Mongoose Casting Error (e.g., invalid ObjectId format)
     if (error instanceof MongooseError.CastError) {
       throw new BadRequestException(
         `${prefix}Invalid format for field ${error.path}: ${error.value}`
       );
     }
 
-    // 4. General Mongoose Errors or other errors
-    console.error(`${prefix}Unhandled Mongoose/DB Error:`, error); // Log the original error for debugging
+    console.error(`${prefix}Unhandled Mongoose/DB Error:`, error);
     throw new InternalServerErrorException(
       `${prefix}A database error occurred.`
     );
@@ -63,7 +90,8 @@ export abstract class BaseRepository<T> {
 
   public async findAll(filter?: RootFilterQuery<T>): Promise<T[]> {
     try {
-      return await this.model.find(filter || {}).exec();
+      const docs = await this.model.find(filter || {}).exec();
+      return this.toObject(docs);
     } catch (error) {
       this.handleMongoError(error, 'findAll');
     }
@@ -83,7 +111,7 @@ export abstract class BaseRepository<T> {
     if (!doc) {
       throw new NotFoundException(`Document with ID ${id} not found.`);
     }
-    return doc;
+    return this.toObject(doc);
   }
 
   public async findOne(filter: RootFilterQuery<T>): Promise<T> {
@@ -100,12 +128,13 @@ export abstract class BaseRepository<T> {
     if (!doc) {
       throw new NotFoundException(`Document matching filter not found.`);
     }
-    return doc;
+    return this.toObject(doc);
   }
 
-  public async create(data: T): Promise<T> {
+  public async create(data: Partial<T>): Promise<T> {
     try {
-      return await this.model.create(data);
+      const doc = await this.model.create(data);
+      return this.toObject(doc);
     } catch (error) {
       this.handleMongoError(error, 'create');
     }
@@ -130,7 +159,7 @@ export abstract class BaseRepository<T> {
           `Document with ID ${id} not found for update.`
         );
       }
-      return updatedDoc;
+      return this.toObject(updatedDoc);
     } catch (error) {
       if (error instanceof MongooseError.CastError && error.path === '_id') {
         throw new BadRequestException(`Invalid ID format for update: ${id}`);
@@ -147,7 +176,7 @@ export abstract class BaseRepository<T> {
           `Document with ID ${id} not found for deletion.`
         );
       }
-      return deletedDoc;
+      return this.toObject(deletedDoc);
     } catch (error) {
       if (error instanceof MongooseError.CastError && error.path === '_id') {
         throw new BadRequestException(`Invalid ID format for delete: ${id}`);
@@ -156,17 +185,6 @@ export abstract class BaseRepository<T> {
     }
   }
 
-  /**
-   * Generic pagination method.
-   * @param {object} filter - Mongoose filter query object. Defaults to {}.
-   * @param {object} options - Pagination options.
-   * @param {number} [options.page=1] - Current page number.
-   * @param {number} [options.limit=10] - Number of documents per page.
-   * @param {object|string} [options.sort] - Mongoose sort criteria.
-   * @param {string} [options.select] - Fields to select (projection).
-   * @param {string|object|Array<string|object>} [options.populate] - Population options.
-   * @returns {Promise<PaginationResult<T>>} - Object containing pagination results.
-   */
   public async paginate(
     filter: RootFilterQuery<T> = {},
     options: PaginationOptions = {}
@@ -206,7 +224,7 @@ export abstract class BaseRepository<T> {
       const hasPrevPage = cleanPage > 1;
 
       return {
-        data: docs,
+        data: this.toObject(docs),
         pagination: {
           total: totalDocs,
           limit: cleanLimit,

@@ -1,6 +1,6 @@
 import { ApiError, ApiResponse, HttpMethod } from '@/types';
 import { apiClient } from '@/utils/api-client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface UseApiOptions<T> {
   onSuccess?: (data: T) => void;
@@ -20,66 +20,83 @@ export function useApi<RequestData = any, ResponseData = any>(
   method: HttpMethod = HttpMethod.GET,
   options: UseApiOptions<ResponseData> = {}
 ) {
-  const { onSuccess, onError, initialData = null, autoFetch = true } = options;
+  const { onSuccess, onError, initialData = null, autoFetch = false } = options;
+
+  // Memoize options to prevent unnecessary re-renders
+  const memoizedOptions = useMemo(
+    () => ({
+      onSuccess,
+      onError,
+      initialData,
+      autoFetch,
+    }),
+    [onSuccess, onError, initialData, autoFetch]
+  );
+
   const [state, setState] = useState<UseApiState<ResponseData>>({
-    data: initialData,
+    data: memoizedOptions.initialData,
     error: null,
-    loading: autoFetch,
+    loading: memoizedOptions.autoFetch,
   });
 
-  const executeRequest = async (
-    requestData?: RequestData,
-    params?: Record<string, any>
-  ) => {
-    setState((prev) => ({ ...prev, loading: true, error: null }));
+  // Memoize the executeRequest function to prevent unnecessary recreations
+  const executeRequest = useCallback(
+    async (requestData?: RequestData, params?: Record<string, any>) => {
+      setState((prev) => ({ ...prev, loading: true, error: null }));
 
-    try {
-      let response: ApiResponse<ResponseData>;
+      try {
+        let response: ApiResponse<ResponseData>;
 
-      switch (method) {
-        case 'GET':
-          response = await apiClient.get<ResponseData>(endpoint, params);
-          break;
-        case 'POST':
-          response = await apiClient.post<RequestData, ResponseData>(
-            endpoint,
-            requestData
-          );
-          break;
-        case 'PUT':
-          response = await apiClient.put<RequestData, ResponseData>(
-            endpoint,
-            requestData
-          );
-          break;
-        case 'PATCH':
-          response = await apiClient.patch<RequestData, ResponseData>(
-            endpoint,
-            requestData
-          );
-          break;
-        case 'DELETE':
-          response = await apiClient.delete<ResponseData>(endpoint, params);
-          break;
-        default:
-          throw new Error(`Unsupported method: ${method}`);
+        switch (method) {
+          case 'GET':
+            response = await apiClient.get<ResponseData>(endpoint, params);
+            break;
+          case 'POST':
+            response = await apiClient.post<RequestData, ResponseData>(
+              endpoint,
+              requestData
+            );
+            break;
+          case 'PUT':
+            response = await apiClient.put<RequestData, ResponseData>(
+              endpoint,
+              requestData
+            );
+            break;
+          case 'PATCH':
+            response = await apiClient.patch<RequestData, ResponseData>(
+              endpoint,
+              requestData
+            );
+            break;
+          case 'DELETE':
+            response = await apiClient.delete<ResponseData>(endpoint, params);
+            break;
+          default:
+            throw new Error(`Unsupported method: ${method}`);
+        }
+
+        setState({ data: response.data, error: null, loading: false });
+        memoizedOptions.onSuccess?.(response.data);
+        return response.data;
+      } catch (error) {
+        const apiError = error as ApiError;
+        setState({ data: null, error: apiError, loading: false });
+        memoizedOptions.onError?.(apiError);
+        throw apiError;
       }
+    },
+    [endpoint, method, memoizedOptions]
+  );
 
-      setState({ data: response.data, error: null, loading: false });
-      onSuccess?.(response.data);
-      return response.data;
-    } catch (error) {
-      const apiError = error as ApiError;
-      setState({ data: null, error: apiError, loading: false });
-      onError?.(apiError);
-      throw apiError;
-    }
-  };
+  // Memoized reload function
+  const reload = useCallback(() => executeRequest(), [executeRequest]);
 
+  // Effect for auto-fetching, with memoized dependencies
   useEffect(() => {
     let isMounted = true;
 
-    if (autoFetch && method === 'GET') {
+    if (memoizedOptions.autoFetch && method === 'GET') {
       (async () => {
         try {
           const data = await executeRequest();
@@ -90,18 +107,22 @@ export function useApi<RequestData = any, ResponseData = any>(
           // Error already handled in executeRequest
         }
       })();
-    } else if (!autoFetch) {
+    } else if (!memoizedOptions.autoFetch) {
       setState((prev) => ({ ...prev, loading: false }));
     }
 
     return () => {
       isMounted = false;
     };
-  }, [endpoint, method, autoFetch]);
+  }, [executeRequest, method, memoizedOptions.autoFetch]);
 
-  return {
-    ...state,
-    execute: executeRequest,
-    reload: () => executeRequest(),
-  };
+  // Memoize the return object to ensure stable references
+  return useMemo(
+    () => ({
+      ...state,
+      execute: executeRequest,
+      reload,
+    }),
+    [state, executeRequest, reload]
+  );
 }

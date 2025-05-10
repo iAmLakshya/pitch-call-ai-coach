@@ -80,6 +80,7 @@ class ApplicationServer {
     this.app.enableCors({
       origin,
       allowedHeaders: [
+        'x-client-version',
         'x-version',
         'accept',
         'origin',
@@ -92,11 +93,11 @@ class ApplicationServer {
       methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
     });
     this.logger.log('CORS enabled: ' + origin.join(', '));
-    // if (!process.env.CORS_ORIGIN || process.env.CORS_ORIGIN.length === 0) {
-    //   this.logger.warn(
-    //     'CORS origin is not set or empty. This is insecure for production environments.'
-    //   );
-    // }
+    if (!process.env.CORS_ORIGIN || process.env.CORS_ORIGIN.length === 0) {
+      this.logger.warn(
+        'CORS origin is not set or empty. This is insecure for production environments.'
+      );
+    }
   }
 
   // Private method to start listening for incoming requests

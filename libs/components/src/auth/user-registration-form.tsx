@@ -12,7 +12,7 @@ import {
 import { Input } from '@/ui/input';
 import { PasswordInput } from '@/ui/password-input';
 import { getFirebaseAuthErrorMessage } from '@/utils';
-import api from '@/utils/api-client';
+import { apiClient } from '@/utils/api-client';
 import { getFirebaseClientAuth } from '@/utils/firebase/client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signInWithCustomToken } from 'firebase/auth';
@@ -58,7 +58,7 @@ export const UserRegistrationForm = () => {
   const onSubmit = async (values: RegistrationFormData) => {
     try {
       setLoading(true);
-      const res = await api.post<SuccessfulRegistrationResponse>(
+      const res = await apiClient.post<any, SuccessfulRegistrationResponse>(
         `/api/v1/auth/register`,
         {
           name: {
@@ -71,7 +71,7 @@ export const UserRegistrationForm = () => {
         }
       );
 
-      await signInWithCustomToken(auth(), res.customToken);
+      await signInWithCustomToken(auth(), res.data?.customToken);
       const loaderNotification = toast.loading(
         'Registration successful, logging you in ...'
       );

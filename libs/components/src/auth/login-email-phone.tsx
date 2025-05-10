@@ -9,7 +9,7 @@ import {
 import { Button } from '@/ui/button';
 import { EmailPhoneInput } from '@/ui/email-phone-input';
 import { Form } from '@/ui/form';
-import { api } from '@/utils/api-client';
+import { apiClient } from '@/utils/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -58,13 +58,16 @@ export const LoginWithEmailOrPhoneNumber = () => {
     type,
   }: IdentifierValidationRequest): Promise<IdentifierValidationResponse> => {
     // return { status: IdentifierValidationStatus.INVALID };
-    return api.post<IdentifierValidationResponse>(
-      `/api/v1/auth/validate-identifier`,
+    const response = await apiClient.post<any, IdentifierValidationResponse>(
+      `/auth/validate-identifier`,
       {
         identifier,
         type,
-      }
+      },
+      { requiresAuth: false }
     );
+
+    return response.data;
   };
 
   const checkForNullValues = (values: LoginFormData) => {
