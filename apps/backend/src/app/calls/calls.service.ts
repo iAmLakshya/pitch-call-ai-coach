@@ -41,26 +41,31 @@ export class CallsService {
     if (user?.status !== UserStatus.ACTIVE)
       throw new BadRequestException('User is not active');
 
-    const callId = await this.callsRepository.generateCallId();
+    const call = await this.callsRepository.create({
+      agentId: payload.agentId,
+      userId: payload.userId,
+      platform: CallPlatform.WEB,
+      status: CallStatus.PENDING,
+    });
 
     // Start agent process
     const serviceProvider = await this.callPlatformService.startSession(
       agent.provider.botId,
       {
-        callId,
+        callId: call.id,
         prompt: agent.provider.prompt,
         voiceId: agent.provider.voice.voiceId,
       }
     );
 
-    return this.callsRepository.create({
-      id: callId,
-      agentId: payload.agentId,
-      userId: payload.userId,
-      platform: CallPlatform.WEB,
-      status: CallStatus.PENDING,
-      events: [{ event: 'call_created', data: {}, createdAt: new Date() }],
-      serviceProvider,
+    // Update call with service provider details
+    return await this.callsRepository.update(call.id, {
+      $set: {
+        serviceProvider,
+      },
+      $addToSet: {
+        events: [{ event: 'call_created', data: {}, createdAt: new Date() }],
+      },
     });
   }
 
@@ -89,12 +94,21 @@ export class CallsService {
     callId: string,
     payload: CreateCallEventDto
   ): Promise<Call> {
-    return this.callsRepository.insertCallEvent(callId, payload);
+    const call = await this.callsRepository.insertCallEvent(callId, payload);
+
+    if (call.status === CallStatus.PENDING && payload.event === 'client_ready')
+      return await this.updateCall(callId, { status: CallStatus.IN_PROGRESS });
+    if (payload.event === 'on_bot_completed')
+      return await this.updateCall(callId, {
+        status: CallStatus.COMPLETED,
+        duration: Math.round((Date.now() - call.createdAt.getTime()) / 1000),
+      });
+    return call;
   }
 
   public async updateCall(
     callId: string,
-    payload: UpdateCallDto
+    payload: UpdateCallDto & { duration?: number }
   ): Promise<Call> {
     return this.callsRepository.update(callId, { ...payload });
   }

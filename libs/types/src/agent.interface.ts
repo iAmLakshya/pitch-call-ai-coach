@@ -18,8 +18,13 @@ export enum AgentStatus {
 }
 export interface Agent extends BaseEntity {
   name: string;
-  description: string;
   displayImage: string | null;
+
+  // title: string;
+  description: string;
+  // background: string | null;
+  // focus: string | null;
+  // location: string | null;
 
   provider: AgentProvider;
 

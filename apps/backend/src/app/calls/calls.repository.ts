@@ -29,8 +29,4 @@ export class CallsRepository extends BaseRepository<CallModel> {
       },
     });
   }
-
-  public async generateCallId(): Promise<string> {
-    return new mongoose.Types.ObjectId().toString();
-  }
 }

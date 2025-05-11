@@ -1,10 +1,5 @@
 import { LLMRole } from '@/types';
-import {
-  IsEnum,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from '@nestjs/class-validator';
+import { IsDate, IsEnum, IsOptional, IsString } from '@nestjs/class-validator';
 
 export class CreateTranscriptionDto {
   @IsString()
@@ -16,7 +11,7 @@ export class CreateTranscriptionDto {
   @IsString()
   content: string;
 
-  @IsNumber()
+  @IsDate()
   @IsOptional()
   createdAt?: Date;
 }

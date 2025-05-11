@@ -20,8 +20,6 @@ export class CreateCallEventDto {
   @IsNotEmpty()
   event: string;
 
-  @IsObject()
-  @IsString()
   @IsOptional()
   data?: any;
 

@@ -32,10 +32,14 @@ export interface Call extends BaseEntity {
   userId: string;
   platform: CallPlatform;
 
-  serviceProvider: CallServiceProvider;
+  serviceProvider?: CallServiceProvider;
 
   status: CallStatus;
   events: CallEvent[];
+
+  duration?: number;
+
+  score?: number;
 }
 
 export interface RTVIConnectResponse {

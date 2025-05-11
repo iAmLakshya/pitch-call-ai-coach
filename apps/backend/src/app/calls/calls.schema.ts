@@ -47,14 +47,17 @@ export class CallModel extends BaseModel implements Call {
   @Prop({ required: true, type: String, enum: CallPlatform })
   platform: CallPlatform;
 
-  @Prop({ type: CallServiceProviderModel, required: true })
-  serviceProvider: CallServiceProviderModel;
+  @Prop({ type: CallServiceProviderModel })
+  serviceProvider?: CallServiceProviderModel;
 
   @Prop({ enum: CallStatus, default: CallStatus.PENDING, type: String })
   status: CallStatus;
 
   @Prop({ type: [CallEventModel], default: [] })
   events: CallEventModel[];
+
+  @Prop({ type: mongoose.Schema.Types.Int32 })
+  duration?: number;
 }
 
 export type callDocument = CallModel & Document;
