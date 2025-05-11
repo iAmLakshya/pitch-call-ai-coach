@@ -1,10 +1,10 @@
+import { Call } from '@/types';
 import { Inject, Injectable } from '@nestjs/common';
 import mongoose, { Model } from 'mongoose';
 import { BaseRepository } from '../database/base.repository';
 import { DatabaseModel } from '../database/database.models';
-import { CallModel } from './calls.schema';
 import { CreateCallEventDto } from './calls.dto';
-import { Call } from '@/types';
+import { CallModel } from './calls.schema';
 
 @Injectable()
 export class CallsRepository extends BaseRepository<CallModel> {
@@ -17,14 +17,14 @@ export class CallsRepository extends BaseRepository<CallModel> {
 
   public async insertCallEvent(
     callId: string,
-    { event, data }: CreateCallEventDto
+    { event, data, createdAt }: CreateCallEventDto
   ): Promise<Call> {
     return this.update(callId, {
       $addToSet: {
         events: {
           event,
           data,
-          createdAt: new Date(),
+          createdAt: createdAt || new Date(),
         },
       },
     });

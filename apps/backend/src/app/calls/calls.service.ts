@@ -3,9 +3,11 @@ import {
   Call,
   CallPlatform,
   CallStatus,
+  PaginationOptions,
   PaginationRequest,
   PaginationResult,
   RTVIConnectResponse,
+  UserCallDetails,
   UserStatus,
 } from '@/types';
 import {
@@ -57,7 +59,7 @@ export class CallsService {
       userId: payload.userId,
       platform: CallPlatform.WEB,
       status: CallStatus.PENDING,
-      events: [{ event: 'CALL_CREATED', data: {}, createdAt: new Date() }],
+      events: [{ event: 'call_created', data: {}, createdAt: new Date() }],
       serviceProvider,
     });
   }
@@ -70,8 +72,17 @@ export class CallsService {
     limit,
     page,
     filter,
-  }: PaginationRequest): Promise<PaginationResult<Call>> {
-    return this.callsRepository.paginate(filter, { limit, page });
+    sort,
+    populate,
+    select,
+  }: PaginationRequest & PaginationOptions): Promise<PaginationResult<Call>> {
+    return this.callsRepository.paginate(filter, {
+      limit,
+      page,
+      sort,
+      populate,
+      select,
+    });
   }
 
   public async createCallEvent(

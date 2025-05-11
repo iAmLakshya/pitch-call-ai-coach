@@ -1,5 +1,6 @@
 import { CallStatus } from '@/types';
 import {
+  IsDate,
   IsEnum,
   IsNotEmpty,
   IsObject,
@@ -23,6 +24,10 @@ export class CreateCallEventDto {
   @IsString()
   @IsOptional()
   data?: any;
+
+  @IsDate()
+  @IsOptional()
+  createdAt?: Date;
 }
 
 export class UpdateCallDto {

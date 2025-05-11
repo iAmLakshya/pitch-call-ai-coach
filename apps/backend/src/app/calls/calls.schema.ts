@@ -10,6 +10,7 @@ import { Prop, Schema } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
 import { BaseModel } from '../database/base.model';
 import { createSchema } from '../database/base.schema';
+import { DatabaseModel } from '../database/database.models';
 
 @Schema({ _id: false })
 export class CallServiceProviderModel implements CallServiceProvider {
@@ -59,3 +60,10 @@ export class CallModel extends BaseModel implements Call {
 export type callDocument = CallModel & Document;
 
 export const CallSchema = createSchema(CallModel);
+
+CallSchema.virtual('agent', {
+  ref: DatabaseModel.agents,
+  localField: 'agentId',
+  foreignField: '_id',
+  justOne: true,
+});

@@ -40,6 +40,8 @@ export class MeCallController {
       limit,
       page,
       filter: { ...filter, userId: user.id },
+      populate: ['agent'],
+      select: ['-provider'],
     });
   }
 

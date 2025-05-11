@@ -16,6 +16,7 @@ import {
 import { TranscriptionsService } from '../transcriptions/transcriptions.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import { CallsService } from './calls.service';
+import { ApiOnly } from '../auth/decorators/api-only.decorator';
 
 @Controller('/calls')
 export class CallsController {
@@ -42,6 +43,7 @@ export class CallsController {
   }
 
   @Post('/:callId/event')
+  @ApiOnly()
   public async createCallEvent(
     @Param('callId') callId: string,
     @Body() body: CreateCallEventDto
