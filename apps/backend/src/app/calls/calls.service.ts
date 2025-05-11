@@ -98,7 +98,11 @@ export class CallsService {
 
     if (call.status === CallStatus.PENDING && payload.event === 'client_ready')
       return await this.updateCall(callId, { status: CallStatus.IN_PROGRESS });
-    if (payload.event === 'on_bot_completed')
+    if (
+      call.status === CallStatus.IN_PROGRESS &&
+      (payload.event === 'on_bot_completed' ||
+        payload.event === 'on_participant_left')
+    )
       return await this.updateCall(callId, {
         status: CallStatus.COMPLETED,
         duration: Math.round((Date.now() - call.createdAt.getTime()) / 1000),
