@@ -11,13 +11,6 @@ import { ConfigurationModule } from './core/config/config.module';
 import { RubricsModule } from './rubrics/rubrics.module';
 import { ReportsModule } from './reports/reports.module';
 
-/**
- * PRE-LAUNCH TODO:
- * - [ ] Add role guard to all routes
- * - [ ] Add rate limiter
- * - [ ] Add GRC
- * - [ ] Omit provider in agent response
- */
 @Module({
   imports: [
     ConfigurationModule,

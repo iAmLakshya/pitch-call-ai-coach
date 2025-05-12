@@ -25,7 +25,7 @@ export class ReportsController {
 
   @Post('/:reportId/evaluate/:evaluationTaskId')
   @ApiOnly()
-  public async evaluateReport(
+  public async evaluateReportTask(
     @Query('reportId') reportId: string,
     @Query('evaluationTaskId') evaluationTaskId: string
   ) {

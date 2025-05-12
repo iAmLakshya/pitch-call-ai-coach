@@ -37,4 +37,19 @@ export class TranscriptionsService {
       userId: call.userId,
     });
   }
+
+  public async generateCompiledTranscription(callId: string): Promise<string> {
+    const transcriptionItems = await this.transcriptionsRepository.findAll({
+      callId,
+    });
+
+    let compiledTranscription = '';
+    for (const item of transcriptionItems.sort(
+      (a, b) => a.createdAt.getTime() - b.createdAt.getTime()
+    )) {
+      compiledTranscription += `**[${item.createdAt} - ${item.role}]:** ${item.content}\n\n`;
+    }
+
+    return compiledTranscription;
+  }
 }

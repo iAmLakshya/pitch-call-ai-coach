@@ -6,9 +6,17 @@ import { RubricsModule } from '../rubrics/rubrics.module';
 import { ReportsService } from './reports.service';
 import { ReportsRepository } from './reports.repository';
 import { ReportsProvider } from './reports.provider';
+import { LLMModule } from '../core/llm/llm.module';
+import { TranscriptionsModule } from '../transcriptions/transcriptions.module';
 
 @Module({
-  imports: [CallsModule, TaskQueueModule, RubricsModule],
+  imports: [
+    CallsModule,
+    TaskQueueModule,
+    RubricsModule,
+    LLMModule,
+    TranscriptionsModule,
+  ],
   controllers: [ReportsController],
   providers: [ReportsProvider, ReportsRepository, ReportsService],
   exports: [ReportsService, ReportsRepository],
