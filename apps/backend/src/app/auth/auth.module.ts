@@ -5,7 +5,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtGuard } from './guards/jwt.guard';
 import { RolesGuard } from './guards/roles.guard';
 import { PermissionsGuard } from './guards/permissions.guard';
-import { FirebaseModule } from '../external/firebase/firebase.module';
+import { FirebaseModule } from '../core/external/firebase/firebase.module';
 import { UsersModule } from '../users/users.module';
 import { ApiKeyGuard } from './guards/api-key.guard';
 

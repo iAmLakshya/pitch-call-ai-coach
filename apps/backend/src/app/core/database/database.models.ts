@@ -4,4 +4,6 @@ export class DatabaseModel {
   public static readonly agents = 'agents';
   public static readonly calls = 'calls';
   public static readonly transcriptions = 'transcriptions';
+  public static readonly reports = 'reports';
+  public static readonly rubrics = 'rubrics';
 }

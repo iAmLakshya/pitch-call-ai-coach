@@ -34,9 +34,7 @@ export interface PaginationResult<T> {
   };
 }
 
-export interface PaginationRequest {
-  page?: number | string; // Default to page 1
-  limit?: number | string; // Default to 10 items per page
+export interface PaginationRequest extends PaginationOptions {
   filter?: {
     [key: string]: any;
   };

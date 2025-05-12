@@ -9,7 +9,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { FirebaseAuthProvider } from '../external/firebase/firebase-auth.provider';
+import { FirebaseAuthProvider } from '../core/external/firebase/firebase-auth.provider';
 import { UsersService } from '../users/users.service';
 import {
   IdentifierValidationDto,

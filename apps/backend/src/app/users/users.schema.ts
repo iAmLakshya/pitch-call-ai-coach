@@ -1,8 +1,8 @@
 import { LinkedAccount, Role, User, UserName, UserStatus } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
-import { BaseModel } from '../database/base.model';
-import { createSchema } from '../database/base.schema';
+import { BaseModel } from '../core/database/base.model';
+import { createSchema } from '../core/database/base.schema';
 
 @Schema({ _id: false })
 class UserLinkedAccountModel implements LinkedAccount {

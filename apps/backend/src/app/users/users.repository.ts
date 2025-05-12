@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
-import { BaseRepository } from '../database/base.repository';
-import { DatabaseModel } from '../database/database.models';
+import { BaseRepository } from '../core/database/base.repository';
+import { DatabaseModel } from '../core/database/database.models';
 import { UserModel } from './users.schema';
 import { User } from '@/types';
 

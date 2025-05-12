@@ -7,7 +7,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
-import { FirebaseAuthProvider } from '../../external/firebase/firebase-auth.provider';
+import { FirebaseAuthProvider } from '../../core/external/firebase/firebase-auth.provider';
 import { IS_API_ONLY_KEY } from '../decorators/api-only.decorator';
 
 @Injectable()

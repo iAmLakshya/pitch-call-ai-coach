@@ -8,9 +8,9 @@ import {
 } from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
-import { BaseModel } from '../database/base.model';
-import { createSchema } from '../database/base.schema';
-import { DatabaseModel } from '../database/database.models';
+import { BaseModel } from '../core/database/base.model';
+import { createSchema } from '../core/database/base.schema';
+import { DatabaseModel } from '../core/database/database.models';
 
 @Schema({ _id: false })
 export class CallServiceProviderModel implements CallServiceProvider {

@@ -1,8 +1,8 @@
 import { Call } from '@/types';
 import { Inject, Injectable } from '@nestjs/common';
 import mongoose, { Model } from 'mongoose';
-import { BaseRepository } from '../database/base.repository';
-import { DatabaseModel } from '../database/database.models';
+import { BaseRepository } from '../core/database/base.repository';
+import { DatabaseModel } from '../core/database/database.models';
 import { CreateCallEventDto } from './calls.dto';
 import { CallModel } from './calls.schema';
 

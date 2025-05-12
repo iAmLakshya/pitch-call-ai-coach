@@ -6,7 +6,7 @@ import {
   UserStatus,
 } from '@/types';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FirebaseAuthProvider } from '../external/firebase/firebase-auth.provider';
+import { FirebaseAuthProvider } from '../core/external/firebase/firebase-auth.provider';
 import { CreateUserDto } from './users.dto';
 import { UsersRepository } from './users.repository';
 

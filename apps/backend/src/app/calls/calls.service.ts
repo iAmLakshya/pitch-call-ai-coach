@@ -19,7 +19,7 @@ import { AgentsService } from '../agents/agents.service';
 import { UsersService } from '../users/users.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import { CallsRepository } from './calls.repository';
-import { PipecatCloudProvider } from '../external/pipecat/pipecat-cloud.provider';
+import { PipecatCloudProvider } from '../core/external/pipecat/pipecat-cloud.provider';
 
 @Injectable()
 export class CallsService {
@@ -46,6 +46,7 @@ export class CallsService {
       userId: payload.userId,
       platform: CallPlatform.WEB,
       status: CallStatus.PENDING,
+      events: [],
     });
 
     // Start agent process

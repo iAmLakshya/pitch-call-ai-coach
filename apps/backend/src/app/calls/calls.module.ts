@@ -6,7 +6,7 @@ import { CallsRepository } from './calls.repository';
 import { CallsService } from './calls.service';
 import { UsersModule } from '../users/users.module';
 import { AgentsModule } from '../agents/agents.module';
-import { PipecatModule } from '../external/pipecat/pipecat.module';
+import { PipecatModule } from '../core/external/pipecat/pipecat.module';
 
 @Module({
   imports: [TranscriptionsModule, UsersModule, AgentsModule, PipecatModule],

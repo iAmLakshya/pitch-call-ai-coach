@@ -10,3 +10,6 @@ export * from './llm.interface';
 export * from './transcription.interface';
 export * from './call-platform-service.interface';
 export * from './api-client.interface';
+export * from './reports.interface';
+export * from './rubrics.interface';
+export * from './task-queue-provider.interface';
