@@ -1,5 +1,4 @@
 import {
-  LLMRole,
   PaginationRequest,
   PaginationResult,
   Report,
@@ -13,12 +12,12 @@ import {
   NotImplementedException,
 } from '@nestjs/common';
 import { CallsService } from '../calls/calls.service';
+import { LLMService } from '../core/llm/llm.service';
 import { TaskQueueService } from '../core/taskQueue/taskQueue.service';
 import { RubricsService } from '../rubrics/rubrics.service';
+import { TranscriptionsService } from '../transcriptions/transcriptions.service';
 import { GenerateReportDto } from './reports.dto';
 import { ReportsRepository } from './reports.repository';
-import { LLMService } from '../core/llm/llm.service';
-import { TranscriptionsService } from '../transcriptions/transcriptions.service';
 
 @Injectable()
 export class ReportsService {

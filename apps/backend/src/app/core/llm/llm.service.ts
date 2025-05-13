@@ -1,13 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { GenerateResponse, Genkit, genkit, ModelReference } from 'genkit';
+import { LLMGenerateOption, LLMRole } from '@/types';
 import { gemini25FlashPreview0417, googleAI } from '@genkit-ai/googleai';
-import {
-  LLMConfigOption,
-  LLMGenerateOption,
-  LLMPromptOption,
-  LLMRole,
-} from '@/types';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { GenerateResponse, Genkit, genkit, ModelReference } from 'genkit';
 
 // TODO: Create abstraction implementation for each LLM provider
 
