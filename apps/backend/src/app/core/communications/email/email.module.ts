@@ -1,7 +1,7 @@
+import { EmailConfig, EmailTransporter } from '@/types';
 import { DynamicModule, Module, ModuleMetadata } from '@nestjs/common';
 import { EmailService } from './email.service';
 import { EMAIL_TOKEN } from './email.token';
-import { EmailConfig, EmailTransporter } from '@/types';
 import { ResendTransporterFactory } from './resend.transporter';
 
 interface EmailModuleAsyncOptions extends Pick<ModuleMetadata, 'imports'> {

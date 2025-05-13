@@ -1,6 +1,6 @@
 import { EmailTransporter } from '@/types';
 import { DynamicModule, Global, Module } from '@nestjs/common';
-import { ConfigService, ConfigModule } from '@nestjs/config';
+import { ConfigService } from '@nestjs/config';
 import { EmailModule } from './email/email.module';
 import { ConfigurationModule } from '../config/config.module';
 
