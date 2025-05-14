@@ -9,13 +9,13 @@ import {
 } from '@/ui/collapsible';
 import {
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from '@/ui/sidebar';
 
 export function NavMain({
@@ -32,6 +32,7 @@ export function NavMain({
     }[];
   }[];
 }) {
+  const { open, isMobile, isItemActive } = useSidebar();
   return (
     <SidebarGroup>
       {/* <SidebarGroupLabel>Platform</SidebarGroupLabel> */}
@@ -68,10 +69,19 @@ export function NavMain({
               </SidebarMenuItem>
             </Collapsible>
           ) : (
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip={item.title} size={'lg'}>
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
+            <SidebarMenuItem key={item.title}>
+              <SidebarMenuButton
+                tooltip={item.title}
+                isActive={isItemActive(item.url)}
+                variant={'outline'}
+                size={'lg'}
+                // size={open || isMobile ? 'lg' : 'sm'}
+                asChild
+              >
+                <a href={item?.url}>
+                  {item.icon && <item.icon />}
+                  <span>{item.title}</span>
+                </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
           )

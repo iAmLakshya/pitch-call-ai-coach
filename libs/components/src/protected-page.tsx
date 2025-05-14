@@ -23,7 +23,7 @@ export const ProtectedPage = ({ children }: { children: React.ReactNode }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, loading]);
 
-  if (loading) return <PageLoader />;
+  if (loading && !user) return <PageLoader />;
 
   if (!user && !loading) {
     return null; // or return some loading stat
