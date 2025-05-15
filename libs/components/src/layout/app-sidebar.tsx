@@ -1,6 +1,6 @@
 'use client';
 
-import { HistoryIcon, HomeIcon } from 'lucide-react';
+import { HistoryIcon, HomeIcon, PhoneCallIcon } from 'lucide-react';
 import * as React from 'react';
 
 import {
@@ -25,9 +25,9 @@ const data = {
       icon: HomeIcon,
     },
     {
-      title: 'Call History',
+      title: 'My Calls',
       url: '/calls',
-      icon: HistoryIcon,
+      icon: PhoneCallIcon,
     },
     // {
     //   title: 'Profile',

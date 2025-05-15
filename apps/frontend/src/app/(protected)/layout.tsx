@@ -1,5 +1,5 @@
 import { ProtectedPage } from '@/components/protected-page';
-import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
+import { DashboardLayout } from '@/components/layout/dashboard-layout';
 export default function ProtectedPageLayout({
   children,
 }: {

@@ -2,14 +2,17 @@
 import { CallProvider } from '@/contexts/call.context';
 import { useParams } from 'next/navigation';
 import { PitchDetails } from '@/components/pitch/pitch-details';
+import { PageWrapper } from '@/components/layout/page-wrapper';
 
 const CallPage = () => {
   const { callId } = useParams<{ callId: string }>();
 
   return (
-    <CallProvider callId={callId}>
-      <PitchDetails />
-    </CallProvider>
+    <PageWrapper>
+      <CallProvider callId={callId}>
+        <PitchDetails />
+      </CallProvider>
+    </PageWrapper>
   );
 };
 

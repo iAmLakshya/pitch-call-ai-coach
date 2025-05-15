@@ -1,5 +1,7 @@
 import { UserGreeting } from '@/components/user-greeting';
 import { VcAgentList } from '@/components/vc-agents';
+import { PageWrapper } from '@/components/layout/page-wrapper';
+import { DashboardHeroSection } from '@/components/dashboard/dashboard-hero';
 
 export const metadata = {
   title: 'Dashboard | Pitchto.VC',
@@ -7,17 +9,14 @@ export const metadata = {
 
 const DashboardHomePage = () => {
   return (
-    <div>
-      <div className="flex flex-1 flex-col gap-4 ">
-        <div className="mb-2">
-          <span className="text-gray-500 text-sm">My Workspace</span>
-          <UserGreeting />
-        </div>
+    <PageWrapper appHeader={{ variant: 'clearAndSolid' }}>
+      <DashboardHeroSection />
+      <div className="flex flex-1 flex-col gap-4  py-6">
         <div>
           <VcAgentList />
         </div>
       </div>
-    </div>
+    </PageWrapper>
   );
 };
 
