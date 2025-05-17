@@ -19,6 +19,10 @@ export class RubricsService {
   }
 
   public async createRubric(payload: CreateRubricDto): Promise<Rubric> {
+    payload.items = payload.items.map((item) => ({
+      id: Math.random().toString(36).substring(2, 15),
+      ...item,
+    }));
     return this.rubricsRepository.create(payload);
   }
 

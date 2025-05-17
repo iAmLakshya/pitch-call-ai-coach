@@ -5,12 +5,18 @@ export interface RubricItemScoreReference {
   description: string;
 }
 
+export interface RubricItemWeightage {
+  value: number; // 0-100
+  category: string;
+}
+
 export interface RubricItem {
   id: string; // Auto-generated
   parameter: string;
   maxScore: number;
   reference: RubricItemScoreReference[];
-  weightage: number; // 0-100
+  weightage: RubricItemWeightage[];
+  notes: string[];
 }
 
 export interface RubricItemEvaluated extends RubricItem {

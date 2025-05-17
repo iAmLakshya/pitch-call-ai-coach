@@ -6,6 +6,7 @@ import {
   RubricItem,
   RubricItemEvaluated,
   RubricItemScoreReference,
+  RubricItemWeightage,
 } from '@/types';
 
 export class RubricItemScoreReferenceModel implements RubricItemScoreReference {
@@ -13,6 +14,13 @@ export class RubricItemScoreReferenceModel implements RubricItemScoreReference {
   score: number;
   @Prop({ required: true, type: String })
   description: string;
+}
+
+export class RubricItemWeightageModel implements RubricItemWeightage {
+  @Prop({ required: true, type: Number })
+  value: number;
+  @Prop({ required: true, type: String })
+  category: string;
 }
 
 export class RubricItemModel implements RubricItem {
@@ -24,8 +32,11 @@ export class RubricItemModel implements RubricItem {
   maxScore: number;
   @Prop({ required: true, type: [RubricItemScoreReferenceModel] })
   reference: RubricItemScoreReferenceModel[];
-  @Prop({ required: true, type: Number })
-  weightage: number; // 0-100
+  @Prop({ required: true, type: [RubricItemWeightageModel] })
+  weightage: RubricItemWeightageModel[];
+
+  @Prop({ required: true, type: [String] })
+  notes: string[];
 }
 
 export class RubricItemEvaluatedModel
