@@ -1,7 +1,6 @@
-import { UserGreeting } from '@/components/user-greeting';
-import { VcAgentList } from '@/components/vc-agents';
-import { PageWrapper } from '@/components/layout/page-wrapper';
 import { DashboardHeroSection } from '@/components/dashboard/dashboard-hero';
+import { PageWrapper } from '@/components/layout/page-wrapper';
+import { VcAgentList } from '@/components/vc-agents';
 
 export const metadata = {
   title: 'Dashboard | Pitchto.VC',

@@ -1,5 +1,5 @@
+import { cn, getValueColor } from '@/utils';
 import { useMemo } from 'react';
-import { cn } from '@/utils';
 
 type VariantSize = 'sm' | 'default' | 'lg' | 'xl';
 
@@ -101,29 +101,21 @@ export const CircularProgressGauge = ({
   const dynamicColor = useMemo(() => {
     if (valueColor) return valueColor;
 
-    if (percentage <= 25) {
-      return '#EF4444'; // Red for low values (0-25%)
-    } else if (percentage <= 50) {
-      return '#F97316'; // Orange for low-mid values (26-50%)
-    } else if (percentage <= 75) {
-      return '#FFD54F'; // Yellow/Gold for mid-high values (51-75%)
-    } else {
-      return '#10B981'; // Green for high values (76-100%)
-    }
+    return getValueColor(percentage);
   }, [percentage, valueColor]);
 
   // Text color that changes with the progress
-  const textColorClass = useMemo(() => {
-    if (percentage <= 25) {
-      return 'text-red-500';
-    } else if (percentage <= 50) {
-      return 'text-orange-500';
-    } else if (percentage <= 75) {
-      return 'text-amber-400';
-    } else {
-      return 'text-emerald-500';
-    }
-  }, [percentage]);
+  // const textColorClass = useMemo(() => {
+  //   if (percentage <= 25) {
+  //     return 'text-red-500';
+  //   } else if (percentage <= 50) {
+  //     return 'text-orange-500';
+  //   } else if (percentage <= 75) {
+  //     return 'text-amber-400';
+  //   } else {
+  //     return 'text-emerald-500';
+  //   }
+  // }, [percentage]);
 
   return (
     <div className={cn('flex items-center justify-center', className)}>

@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -13,15 +12,12 @@ import {
   getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table';
-import {
-  ArrowUpDown,
-  ChevronDown,
-  DeleteIcon,
-  EyeIcon,
-  MoreHorizontal,
-  Trash2Icon,
-} from 'lucide-react';
+import { ArrowUpDown, ChevronDown, EyeIcon, Trash2Icon } from 'lucide-react';
+import * as React from 'react';
 
+import { useApi } from '@/hooks/use-api';
+import { Agent, HttpMethod, PaginationResult, UserCallDetails } from '@/types';
+import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar';
 import { Button } from '@/ui/button';
 import {
   DropdownMenu,
@@ -38,9 +34,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/ui/table';
-import { Agent, HttpMethod, PaginationResult, UserCallDetails } from '@/types';
-import { useApi } from '@/hooks/use-api';
-import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar';
 import { formatTime } from '@/utils/format-time';
 
 export function CallListDataTable() {

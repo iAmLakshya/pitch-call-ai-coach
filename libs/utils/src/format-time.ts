@@ -5,10 +5,10 @@
  * @param seconds - The number of seconds to convert
  * @returns A string in either mm:ss or hh:mm:ss format
  */
-export const formatTime = (seconds: number): string => {
+export const formatTime = (seconds = 0, longForm = false): string => {
   // Handle negative values or NaN
   if (isNaN(seconds) || seconds < 0) {
-    return '00:00';
+    return '0 sec';
   }
 
   // Calculate hours, minutes, and remaining seconds
@@ -23,9 +23,11 @@ export const formatTime = (seconds: number): string => {
   // Use hh:mm:ss format if time exceeds 59 minutes
   if (hours > 0) {
     const formattedHours = hours.toString().padStart(2, '0');
+    if (longForm) return `${hours} hr ${minutes} min ${seconds} sec`;
     return `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
   }
 
   // Otherwise use mm:ss format
+  if (longForm) return `${minutes} min ${seconds} sec`;
   return `${formattedMinutes}:${formattedSeconds}`;
 };

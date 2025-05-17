@@ -1,7 +1,7 @@
 import { ContainerWithGradientMeshBg } from '@/ui/gradient-mesh';
 import { KpiItem } from '@/ui/kpi';
-import { UserGreeting } from '../user-greeting';
 import { UpgradeToPremiumBanner } from '../promotional/upgrade-banner';
+import { UserGreeting } from '../user-greeting';
 
 export const DashboardHeroSection = () => {
   return (

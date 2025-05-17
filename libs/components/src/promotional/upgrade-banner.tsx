@@ -23,7 +23,7 @@ export const UpgradeToPremiumBanner = () => {
           Go premium for more sessions and faster growth.
         </p>
         <Button className="mt-4 bg-[#4285F4] hover:bg-blue-500">
-          Upgrade Now
+          Coming Soon
         </Button>
       </div>
       <div

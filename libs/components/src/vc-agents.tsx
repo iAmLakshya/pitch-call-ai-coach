@@ -2,11 +2,9 @@
 import { useApi } from '@/hooks/use-api';
 import { Agent, HttpMethod, PaginationResult } from '@/types';
 import { Avatar, AvatarImage } from '@/ui/avatar';
-import { Button } from '@/ui/button';
-import { Card } from '@/ui/card';
-import { StartCall } from './call/start-call';
-import { SearchIcon } from 'lucide-react';
 import { Input } from '@/ui/input';
+import { SearchIcon } from 'lucide-react';
+import { StartCall } from './call/start-call';
 
 export const VcAgentList = () => {
   const { data: response, loading } = useApi<any, PaginationResult<Agent>>(
@@ -56,7 +54,7 @@ export const VcAiAgentListItem = ({
             <AvatarImage src={agent.displayImage || ''} />
           </Avatar>
           <div>
-            <p className="text-xl font-medium">{agent.name}</p>
+            <p className="text-base font-medium">{agent.name}</p>
             <p className="text-gray-500 text-sm truncate line-clamp-1">
               {agent?.description}
             </p>

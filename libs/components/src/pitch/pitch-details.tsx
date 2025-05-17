@@ -1,9 +1,8 @@
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/ui/tabs';
-import { PitchScore } from './pitch-score';
-import { PitchImprovementAreas } from './pitch-improvement-areas';
-import { Separator } from '@/ui/separator';
-import { PitchSummary } from './pitch-summary';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/tabs';
 import { PitchFeedbacks } from './pitch-feedbacks';
+import { PitchImprovementAreas } from './pitch-improvement-areas';
+import { PitchScore } from './pitch-score';
+import { PitchSummary } from './pitch-summary';
 
 export const PitchDetails = () => {
   return (
