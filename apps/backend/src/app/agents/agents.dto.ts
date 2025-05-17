@@ -32,18 +32,39 @@ class AgentProviderDto {
   prompt: string;
 }
 
-export class CreateAgentDto {
-  @IsString()
-  @IsNotEmpty()
-  name: string;
-
+class AgentProfileDto {
   @IsString()
   @IsNotEmpty()
   description: string;
 
   @IsString()
+  @IsNotEmpty()
+  title: string;
+
+  @IsString()
+  @IsNotEmpty()
+  background: string;
+  @IsString()
+  @IsNotEmpty()
+  focus: string;
+  @IsString()
+  @IsNotEmpty()
+  location: string;
+
+  @IsString()
   @IsOptional()
   displayImage?: string;
+}
+
+export class CreateAgentDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @ValidateNested()
+  @IsDefined()
+  @Type(() => AgentProviderDto)
+  profile: AgentProfileDto;
 
   @ValidateNested()
   @IsDefined()

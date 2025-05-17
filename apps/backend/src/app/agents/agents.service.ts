@@ -15,8 +15,14 @@ export class AgentsService {
   public async createAgent(payload: CreateAgentDto): Promise<Agent> {
     return await this.agentsRepository.create({
       name: payload.name,
-      description: payload.description,
-      displayImage: payload.displayImage || null,
+      profile: {
+        displayImage: payload.profile?.displayImage,
+        title: payload.profile?.title,
+        description: payload.profile?.description,
+        background: payload.profile?.background,
+        focus: payload.profile?.focus,
+        location: payload.profile?.location,
+      },
       provider: {
         botId: payload.provider?.botId,
         voice: {

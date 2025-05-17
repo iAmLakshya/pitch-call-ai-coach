@@ -6,37 +6,32 @@
 
 import os
 
+import requests
+import datetime
 from dotenv import load_dotenv
 from loguru import logger
 from openai._types import NotGiven
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
+from pipecat.frames.frames import TranscriptionMessage, TTSSpeakFrame
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.runner import PipelineRunner
 from pipecat.pipeline.task import PipelineParams, PipelineTask
-from pipecat.processors.aggregators.openai_llm_context import (
-    OpenAILLMContext,
-)
-from pipecat.processors.frameworks.rtvi import (
-    RTVIConfig,
-    RTVIObserver,
-    RTVIProcessor,
-)
-from pipecat.services.gemini_multimodal_live.gemini import (
-    GeminiMultimodalLiveLLMService,
-)
+from pipecat.processors.aggregators.openai_llm_context import OpenAILLMContext
+from pipecat.processors.frameworks.rtvi import (RTVIConfig, RTVIObserver,
+                                                RTVIProcessor)
+from pipecat.processors.transcript_processor import TranscriptProcessor
+from pipecat.services.gemini_multimodal_live.gemini import \
+  GeminiMultimodalLiveLLMService
 from pipecat.transports.services.daily import DailyParams, DailyTransport
 from pipecatcloud.agent import DailySessionArguments
-from pipecat.processors.transcript_processor import TranscriptProcessor
-from pipecat.frames.frames import TranscriptionMessage
 
 load_dotenv(override=True)
 
-# Write a function to send data to POST BASE/api/v1/transcriptions
-def uploadTranscription(callId, createdAt, role, content):
-    """Upload a transcription to the server.
-        callId: The call ID
-        transcript: The transcript
+def getBackendApiKeyAndUrl():
+    """Get the backend API key and URL from the environment variables.
+    Returns:
+        The backend API key and URL.
     """
     api_base_url = os.getenv("BACKEND_BASE_URL")
     api_key = os.getenv("BACKEND_API_KEY")
@@ -46,19 +41,54 @@ def uploadTranscription(callId, createdAt, role, content):
     if not api_key:
         logger.error("No API_KEY provided")
         raise ValueError("No API_KEY provided")
+    return api_base_url, api_key
+
+def uploadTranscription(callId, createdAt, role, content):
+    """Upload a transcription to the server.
+        callId: The call ID
+        transcript: The transcript
+    """
+    api_base_url, api_key = getBackendApiKeyAndUrl()
     url = f"{api_base_url}/api/v1/transcriptions"
     headers = {
         "Content-Type": "application/json",
         'x-api-key': api_key,
     }
     data = {
-        callId: callId,
-        role: role,
-        content: content,
-        createdAt: createdAt,
+        "callId": callId,
+        "role": role,
+        "content": content,
+        "createdAt": createdAt,
     }
     response = requests.post(url, headers=headers, json=data)
-    logger.debug("Uploaded transcription to {} with status {}", url, response.status_code)
+    logger.info("Uploaded transcription to {} with status {}", url, response.status_code)
+
+async def updateEventOnBackend(callId, event, data={}):
+    """Get a transcription from the server.
+    Args:
+        callId: The call ID
+    Returns:
+        The transcription
+    """
+    try:
+        api_base_url, api_key = getBackendApiKeyAndUrl()
+        url = f"{api_base_url}/api/v1/calls/{callId}/event"
+
+        headers = {
+            "Content-Type": "application/json",
+            'x-api-key': api_key,
+        }
+
+        data = {
+            "event": event,
+            # "data": data,
+            "createdAt": datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+        }
+        response = requests.post(url, headers=headers, json=data)
+        logger.info("Updated event on {} with status {}", url, response.status_code)
+    except Exception as e:
+        logger.exception("Error updating event on backend: {}", e)
+        
 
 def validateBodyArguments(body: dict ={}):
     """Validate the Daily session arguments.
@@ -91,7 +121,6 @@ async def main(room_url: str, token: str, body: dict):
     logger.debug("starting bot in room: {}", room_url)
 
     prompt, callId, voiceId = validateBodyArguments(body)
-
     transport = DailyTransport(
         room_url,
         token,
@@ -99,7 +128,7 @@ async def main(room_url: str, token: str, body: dict):
         DailyParams(
             audio_out_enabled=True,
             vad_enabled=True,
-            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=0.5)),
+            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=0.7)),
             vad_audio_passthrough=True,
         ),
     )
@@ -145,6 +174,8 @@ async def main(room_url: str, token: str, body: dict):
 
     task = PipelineTask(
         pipeline,
+        idle_timeout_secs=120,
+        cancel_on_idle_timeout=False,
         params=PipelineParams(
             allow_interruptions=True,
             enable_metrics=True,
@@ -156,7 +187,25 @@ async def main(room_url: str, token: str, body: dict):
     @rtvi.event_handler("on_client_ready")
     async def on_client_ready(rtvi):
         logger.debug("Client ready event received")
+        await updateEventOnBackend(callId, "client_ready")
         await rtvi.set_bot_ready()
+        await task.queue_frames([TTSSpeakFrame(f"Hi!")])
+
+    @rtvi.event_handler("on_bot_started")
+    async def on_client_ready(rtvi):
+        logger.debug("Bot ready event received")
+        await updateEventOnBackend(callId, "on_bot_started")
+        return
+
+    # Add event handler for idle timeout
+    @task.event_handler("on_idle_timeout")
+    async def on_idle_timeout(task):
+        logger.info("Conversation has been idle for 2 minutes")
+        # Add a farewell message
+        await task.queue_frame(TTSSpeakFrame("I haven't heard from you in a while. Goodbye!"))
+        # Then end the conversation gracefully
+        await updateEventOnBackend(callId, "on_idle_timeout")
+        await task.stop_when_done()
 
     @transcript.event_handler("on_transcript_update")
     async def on_transcript_update(processor, frame):
@@ -180,18 +229,19 @@ async def main(room_url: str, token: str, body: dict):
         # Capture the participant's transcription
         await transport.capture_participant_transcription(participant["id"])
         # Capture participant cam and screen video
-        await transport.capture_participant_video(
-            participant["id"], framerate=1, video_source="camera"
-        )
-        await transport.capture_participant_video(
-            participant["id"], framerate=1, video_source="screenVideo"
-        )
+        # await transport.capture_participant_video(
+        #     participant["id"], framerate=1, video_source="camera"
+        # )
+        # await transport.capture_participant_video(
+        #     participant["id"], framerate=1, video_source="screenVideo"
+        # )
         # Kick off the conversation
         await task.queue_frames([context_aggregator.user().get_context_frame()])
 
     @transport.event_handler("on_participant_left")
     async def on_participant_left(transport, participant, reason):
         logger.info("Participant left: {}", participant)
+        await updateEventOnBackend(callId, "on_participant_left")
         await task.cancel()
 
     runner = PipelineRunner()
@@ -213,6 +263,8 @@ async def bot(args: DailySessionArguments):
     try:
         await main(args.room_url, args.token, args.body)
         logger.info("Bot process completed")
+        await updateEventOnBackend(args.body.get("callId"), "on_bot_completed")
     except Exception as e:
         logger.exception(f"Error in bot process: {str(e)}")
+        await updateEventOnBackend(args.callId, "error_bot_process",{error_message:str(e)})
         raise

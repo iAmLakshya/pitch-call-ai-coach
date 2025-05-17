@@ -16,15 +16,19 @@ export enum AgentStatus {
   ACTIVE = 'active',
   DISABLED = 'disabled',
 }
+
+export interface AgentProfile {
+  displayImage: string;
+
+  title: string;
+  description: string;
+  background: string;
+  focus: string;
+  location: string;
+}
 export interface Agent extends BaseEntity {
   name: string;
-  displayImage: string | null;
-
-  // title: string;
-  description: string;
-  // background: string | null;
-  // focus: string | null;
-  // location: string | null;
+  profile: AgentProfile;
 
   provider: AgentProvider;
 

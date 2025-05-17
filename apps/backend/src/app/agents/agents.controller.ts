@@ -10,6 +10,7 @@ import {
 import { AgentsService } from './agents.service';
 import { Agent, PaginationRequest, PaginationResult } from '@/types';
 import { CreateAgentDto } from './agents.dto';
+import { Public } from '../auth/decorators/public.decorator';
 
 @Controller('/agents')
 export class AgentsController {
@@ -28,6 +29,7 @@ export class AgentsController {
   }
 
   @Post('/')
+  @Public()
   public async createAgent(@Body() body: CreateAgentDto): Promise<Agent> {
     return this.agentsService.createAgent(body);
   }

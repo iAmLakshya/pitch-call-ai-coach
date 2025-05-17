@@ -47,16 +47,22 @@ export const VcAiAgentListItem = ({
   ...props
 }: VcAiAgentListItemProps) => {
   return (
-    <li className="p-2.5 hover:bg-gray-50 rounded-md cursor-pointer" {...props}>
+    <li
+      className="p-2.5 hover:bg-gray-50 rounded-md cursor-pointer overflow-hidden"
+      {...props}
+    >
       <StartCall agentId={agent.id as string}>
         <div className="flex items-center gap-4">
           <Avatar className="size-16">
-            <AvatarImage src={agent.displayImage || ''} />
+            <AvatarImage
+              src={agent?.profile.displayImage || ''}
+              className="bg-cover bg-center"
+            />
           </Avatar>
-          <div>
+          <div className="">
             <p className="text-base font-medium">{agent.name}</p>
             <p className="text-gray-500 text-sm truncate line-clamp-1">
-              {agent?.description}
+              {agent?.profile?.title}
             </p>
           </div>
         </div>

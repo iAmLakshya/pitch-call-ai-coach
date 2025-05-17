@@ -1,5 +1,6 @@
 import {
   Agent,
+  AgentProfile,
   AgentProvider,
   AgentStatus,
   AgentVoice,
@@ -30,16 +31,30 @@ export class AgentProviderModel implements AgentProvider {
   prompt: string;
 }
 
+@Schema({ _id: false })
+export class AgentProfileModel implements AgentProfile {
+  @Prop({ required: true, type: String })
+  displayImage: string;
+
+  @Prop({ required: true, type: String })
+  title: string;
+  @Prop({ required: true, type: String })
+  description: string;
+  @Prop({ required: true, type: String })
+  background: string;
+  @Prop({ required: true, type: String })
+  focus: string;
+  @Prop({ required: true, type: String })
+  location: string;
+}
+
 @Schema({ timestamps: true })
 export class AgentModel extends BaseModel implements Agent {
   @Prop({ required: true, type: String })
   name: string;
 
-  @Prop({ required: true, type: String })
-  description: string;
-
-  @Prop({ required: false, type: String })
-  displayImage: string;
+  @Prop({ required: true, type: AgentProfileModel })
+  profile: AgentProfile;
 
   @Prop({ required: true, type: AgentProviderModel })
   provider: AgentProviderModel;
