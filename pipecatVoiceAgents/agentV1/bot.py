@@ -22,7 +22,7 @@ from pipecat.processors.frameworks.rtvi import (RTVIConfig, RTVIObserver,
                                                 RTVIProcessor)
 from pipecat.processors.transcript_processor import TranscriptProcessor
 from pipecat.services.gemini_multimodal_live.gemini import \
-  GeminiMultimodalLiveLLMService
+  GeminiMultimodalLiveLLMService, InputParams, ContextWindowCompressionParams, GeminiMultimodalLiveContext
 from pipecat.transports.services.daily import DailyParams, DailyTransport
 from pipecatcloud.agent import DailySessionArguments
 
@@ -88,7 +88,7 @@ async def updateEventOnBackend(callId, event, data={}):
         logger.info("Updated event on {} with status {}", url, response.status_code)
     except Exception as e:
         logger.exception("Error updating event on backend: {}", e)
-        
+
 
 def validateBodyArguments(body: dict ={}):
     """Validate the Daily session arguments.
@@ -97,23 +97,23 @@ def validateBodyArguments(body: dict ={}):
     Raises:
         ValueError: If the Daily session arguments are invalid.
     """
-    
+
     prompt = body.get("prompt", None)
     if not prompt:
         logger.error("No prompt provided")
         raise ValueError("No prompt provided")
-    
-    callId = body.get("callId", None) 
+
+    callId = body.get("callId", None)
     if not callId:
         logger.error("No callId provided")
         raise ValueError("No callId provided")
-    
+
 
     voiceId = body.get("voiceId", 'Fenrir')
     if not voiceId:
         logger.error("No voiceId provided")
         raise ValueError("No voiceId provided")
-    
+
     return prompt, callId, voiceId
 
 
@@ -126,6 +126,8 @@ async def main(room_url: str, token: str, body: dict):
         token,
         "Voice AI Bot",
         DailyParams(
+          audio_in_sample_rate=16000,
+          audio_out_sample_rate=24000,
             audio_out_enabled=True,
             vad_enabled=True,
             vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=0.7)),
@@ -138,6 +140,9 @@ async def main(room_url: str, token: str, body: dict):
         voice_id=voiceId,  # Puck, Charon, Kore, Fenrir, Aoede
         transcribe_user_audio=True,
         transcribe_model_audio=True,
+        system_instruction=prompt,
+        params=InputParams(context_window_compression=ContextWindowCompressionParams(enabled=True)),
+        tools=[{"google_search": {}}],
     )
 
     # Define and register tools as required
@@ -151,7 +156,7 @@ async def main(room_url: str, token: str, body: dict):
     ]
 
     # This sets up the LLM context by providing messages and tools
-    context = OpenAILLMContext(messages, tools)
+    context = GeminiMultimodalLiveContext([], tools)
     context_aggregator = llm.create_context_aggregator(context)
 
     # RTVI events for Pipecat client UI
