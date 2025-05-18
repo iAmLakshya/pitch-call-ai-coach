@@ -39,7 +39,10 @@ export class AgentsService {
     limit,
     page,
   }: PaginationRequest): Promise<PaginationResult<Agent>> {
-    return await this.agentsRepository.paginate({}, { limit, page });
+    return await this.agentsRepository.paginate(
+      {},
+      { limit, page, select: ['-provider'] }
+    );
   }
 
   public async getAgentById(agentId: string): Promise<Agent> {

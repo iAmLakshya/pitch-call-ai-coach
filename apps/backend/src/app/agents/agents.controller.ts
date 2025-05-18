@@ -1,3 +1,4 @@
+import { Agent, PaginationRequest, PaginationResult } from '@/types';
 import {
   Body,
   Controller,
@@ -7,10 +8,8 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { AgentsService } from './agents.service';
-import { Agent, PaginationRequest, PaginationResult } from '@/types';
 import { CreateAgentDto } from './agents.dto';
-import { Public } from '../auth/decorators/public.decorator';
+import { AgentsService } from './agents.service';
 
 @Controller('/agents')
 export class AgentsController {
@@ -25,11 +24,13 @@ export class AgentsController {
 
   @Get('/:id')
   public async getAgentById(@Param('id') id: string): Promise<Agent> {
-    return this.agentsService.getAgentById(id);
+    const agent = await this.agentsService.getAgentById(id);
+    // TODO: Add Role guard
+    agent.provider = undefined;
+    return agent;
   }
 
   @Post('/')
-  @Public()
   public async createAgent(@Body() body: CreateAgentDto): Promise<Agent> {
     return this.agentsService.createAgent(body);
   }

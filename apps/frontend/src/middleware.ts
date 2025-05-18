@@ -19,6 +19,10 @@ export async function middleware(req: NextRequest) {
   // Get the pathname
   const path = req.nextUrl.pathname;
 
+  if (path === '/') {
+    return NextResponse.redirect(new URL('/dashboard', req.url));
+  }
+
   // Define protected routes
   const protectedRoutes = ['/dashboard', '/profile', '/settings'];
   const isProtectedRoute = protectedRoutes.some((route) =>
