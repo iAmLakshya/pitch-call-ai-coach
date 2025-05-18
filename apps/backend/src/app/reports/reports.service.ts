@@ -76,7 +76,7 @@ export class ReportsService {
 
     for (const item of evaluatedItems) {
       await this.taskQueueService.queueTask(
-        `${this.configService.get('BACKEND_BASE_URL')}/reports/${
+        `${this.configService.get('BACKEND_BASE_URL')}/api/v1/reports/${
           report.id
         }/evaluate/${item.evaluationTaskId}`,
         { payload: {} },
@@ -110,53 +110,62 @@ export class ReportsService {
     if (!evaluateReportTask)
       throw new NotFoundException('Evaluation task not found');
 
-    if (evaluateReportTask.status === RubricItemEvaluationStatus.PENDING) {
-      await this.reportsRepository.updateEvaluationTask(
-        reportId,
-        evaluationTaskId,
-        { status: RubricItemEvaluationStatus.IN_PROGRESS }
-      );
-
-      // Fetch compiled transcription
-      const compiledTranscription =
-        await this.transcriptionsService.generateCompiledTranscription(
-          report.callId
+    try {
+      if (evaluateReportTask.status === RubricItemEvaluationStatus.PENDING) {
+        await this.reportsRepository.updateEvaluationTask(
+          reportId,
+          evaluationTaskId,
+          { status: RubricItemEvaluationStatus.IN_PROGRESS }
         );
 
-      const responseSchema = z.object({
-        observation: z.string(),
-        feedback: z.string().optional(),
-        score: z.number(),
-      });
-      const llmResponse = await this.llmService.generate({
-        prompt: [
-          {
-            role: LLMRole.SYSTEM,
-            content: this.buildEvaluationPrompt(evaluateReportTask),
-          },
-          {
-            role: LLMRole.USER,
-            content: ` analyze the following transcription focusing EXCLUSIVELY on the ${evaluateReportTask.parameter} parameter:: ${compiledTranscription}`,
-          },
-        ],
-        config: {
-          temperature: 0.7,
-        },
-        output: {
-          schema: responseSchema,
-          format: 'json',
-        },
-      });
+        // Fetch compiled transcription
+        const compiledTranscription =
+          await this.transcriptionsService.generateCompiledTranscription(
+            report.callId
+          );
 
+        const responseSchema = z.object({
+          observation: z.string(),
+          feedback: z.string().optional(),
+          score: z.number(),
+        });
+        const llmResponse = await this.llmService.generate({
+          prompt: [
+            {
+              role: LLMRole.SYSTEM,
+              content: this.buildEvaluationPrompt(evaluateReportTask),
+            },
+            {
+              role: LLMRole.USER,
+              content: ` analyze the following transcription focusing EXCLUSIVELY on the ${evaluateReportTask.parameter} parameter:: ${compiledTranscription}`,
+            },
+          ],
+          config: {
+            temperature: 0.7,
+          },
+          output: {
+            schema: responseSchema,
+            format: 'json',
+          },
+        });
+
+        await this.reportsRepository.updateEvaluationTask(
+          reportId,
+          evaluationTaskId,
+          {
+            status: RubricItemEvaluationStatus.COMPLETED,
+            score: llmResponse.output.score,
+            feedback: llmResponse.output.feedback,
+            observation: llmResponse.output.observation,
+          }
+        );
+      }
+    } catch (err) {
+      console.log('Error evaluating task', err);
       await this.reportsRepository.updateEvaluationTask(
         reportId,
         evaluationTaskId,
-        {
-          status: RubricItemEvaluationStatus.COMPLETED,
-          score: llmResponse.output.score,
-          feedback: llmResponse.output.feedback,
-          observation: llmResponse.output.observation,
-        }
+        { status: RubricItemEvaluationStatus.PENDING }
       );
     }
 

@@ -59,7 +59,7 @@ export const UserRegistrationForm = () => {
     try {
       setLoading(true);
       const res = await apiClient.post<any, SuccessfulRegistrationResponse>(
-        `/api/v1/auth/register`,
+        `/auth/register`,
         {
           name: {
             first: values?.firstName,

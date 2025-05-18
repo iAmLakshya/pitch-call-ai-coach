@@ -45,6 +45,7 @@ export class AuthService {
   ): Promise<SuccessfulRegistrationResponse> {
     // TODO: Validate google recapcha token
 
+    console.log(userRegistrationRequest);
     // Create new user
     const user = await this.usersService.createUser({
       email: userRegistrationRequest.email,
