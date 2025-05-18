@@ -36,11 +36,11 @@ export const RenderAuthView = () => {
   if (activeView === AuthFormView.LOGIN) {
     return (
       <div className="grid gap-6">
-        <div className="flex flex-col gap-4">
+        {/* <div className="flex flex-col gap-4">
           <ContinueWithLinkedIn />
           <ContinueWithGoogle />
         </div>
-        <DividerWithLabel label="Or" />
+        <DividerWithLabel label="Or" /> */}
         <LoginWithEmailOrPhoneNumber />
       </div>
     );
@@ -48,11 +48,11 @@ export const RenderAuthView = () => {
   if (activeView === AuthFormView.REGISTER) {
     return (
       <div className="grid gap-6">
-        <div className="flex flex-col gap-4">
+        {/* <div className="flex flex-col gap-4">
           <ContinueWithLinkedIn />
           <ContinueWithGoogle />
         </div>
-        <DividerWithLabel label="Or" />
+        <DividerWithLabel label="Or" /> */}
         <UserRegistrationForm />
       </div>
     );
@@ -61,11 +61,11 @@ export const RenderAuthView = () => {
   if (activeView === AuthFormView.PASSWORD_INPUT) {
     return (
       <div className="grid gap-6">
-        <div className="flex flex-col gap-4">
+        {/* <div className="flex flex-col gap-4">
           <ContinueWithLinkedIn />
           <ContinueWithGoogle />
         </div>
-        <DividerWithLabel label="Or" />
+        <DividerWithLabel label="Or" /> */}
         <LoginWithEmailPassword />
       </div>
     );
