@@ -20,7 +20,7 @@ export const CallScreen = () => {
         <div
           className="w-24 h-24 rounded-full bg-gray-300 border-4 border-white shadow-sm mb-4 bg-cover bg-center"
           style={{
-            backgroundImage: `url(${callDetails?.agent?.displayImage})`,
+            backgroundImage: `url(${callDetails?.agent?.profile?.displayImage})`,
           }}
         >
           {/* Avatar placeholder */}

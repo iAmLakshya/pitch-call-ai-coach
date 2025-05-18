@@ -61,6 +61,9 @@ export class CallModel extends BaseModel implements Call {
 
   @Prop({ type: mongoose.Schema.Types.Int32 })
   score?: number;
+
+  @Prop({ type: mongoose.Schema.Types.ObjectId })
+  reportId?: string;
 }
 
 export type callDocument = CallModel & Document;

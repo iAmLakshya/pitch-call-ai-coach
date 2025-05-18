@@ -56,6 +56,7 @@ export class ReportsService {
 
     const report = await this.reportsRepository.create({
       score: 0,
+      maxScore: 100, // TODO: Calculate based on reference guide in rubric item
       status: ReportStatus.PENDING,
       callId: call.id,
       rubricId: payload.rubricId,
@@ -67,6 +68,10 @@ export class ReportsService {
       businessProfile: {
         ...businessProfile,
       },
+    });
+
+    await this.callsService.updateCall(call.id, {
+      reportId: report.id,
     });
 
     for (const item of evaluatedItems) {

@@ -23,6 +23,7 @@ export interface ReportBusinessProfile {
 export interface Report extends BaseEntity {
   type: ReportType;
   score: number;
+  maxScore: number;
   rubricId: string;
   rubricVersion: string;
   // rubric: Rubric;

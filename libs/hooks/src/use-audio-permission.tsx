@@ -17,7 +17,7 @@ export const useAudioPermission = () => {
       // Check if the permissions API is available
       if (navigator.permissions) {
         const result = await navigator.permissions.query({
-          name: 'microphone',
+          name: 'microphone' as any, // TODO: fix this,  Type '"microphone"' is not assignable to type 'PermissionName' in build
         });
 
         if (result.state === 'granted') {

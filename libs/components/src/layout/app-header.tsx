@@ -37,7 +37,6 @@ export interface AppHeaderProps extends ComponentProps<'header'> {
   variant?: 'default' | 'clear' | 'clearAndSolid';
 }
 export const AppHeader = ({ variant, className }: AppHeaderProps) => {
-  console.log('variant', variant);
   return (
     <header className={cn(headerVariants({ variant }), className)}>
       <div className={cn(headerTriggerVariants({ variant }))}>

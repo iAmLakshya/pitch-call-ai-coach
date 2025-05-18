@@ -1,12 +1,12 @@
 import { useApi } from '@/hooks/use-api';
-import { Call, HttpMethod, UserCallDetails } from '@/types';
+import { HttpMethod, UserCallDetails } from '@/types';
 import { createContext } from 'react';
 
 interface CallContextProps {
   callId?: string;
   callDetails?: UserCallDetails | null;
   loading?: boolean;
-  refresh?: () => Promise<Call>;
+  refresh?: () => Promise<UserCallDetails>;
 }
 export const CallContext = createContext<CallContextProps>({});
 

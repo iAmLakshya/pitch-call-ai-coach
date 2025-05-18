@@ -1,23 +1,24 @@
+import { useReport } from '@/hooks';
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/ui/collapsible';
-import {
-  ChevronRightIcon,
-  CircleSlashIcon,
-  FlagTriangleRightIcon,
-} from 'lucide-react';
+import { getValueColor } from '@/utils';
+import { ChevronRightIcon } from 'lucide-react';
 
 export const PitchFeedbacks = () => {
+  const { report } = useReport();
   return (
-    <div className="mt-10">
-      {feedbacks.map((feedback, index) => (
+    <div className="mt-4">
+      {(report?.evaluatedItems || []).map((feedback, index) => (
         <PitchFeedbackItem
           key={index}
           parameter={feedback.parameter}
           feedback={feedback.feedback}
-          summary={feedback.summary}
+          summary={feedback.observation}
+          score={feedback.score}
+          maxScore={feedback.maxScore}
         />
       ))}
     </div>
@@ -28,20 +29,27 @@ interface PitchFeedbackItemProps {
   parameter: string;
   feedback?: string;
   summary?: string;
+  score?: number;
+  maxScore?: number;
 }
 export const PitchFeedbackItem = ({
   parameter,
   feedback,
   summary,
+  score,
+  maxScore,
 }: PitchFeedbackItemProps) => {
   return (
     <Collapsible className="border-b">
       <CollapsibleTrigger className="group cursor-pointer text-gray-800 hover:text-gray-900  font-medium py-5 flex items-center justify-space w-full ">
-        <span className="flex-1 text-left flex gap-1.5 items-center">
+        <span className="flex-1 text-left flex gap-1.5 items-center justify-between">
           {parameter}
-          {feedback && (
-            <span className="text-red-600 text-xs ml-2">
-              <CircleSlashIcon size={12} strokeWidth={3} />
+          {score && maxScore && (
+            <span
+              className="text-sm ml-2 font-semibold"
+              style={{ color: getValueColor((score * 100) / maxScore) }}
+            >
+              {score}/{maxScore}
             </span>
           )}
         </span>

@@ -1,8 +1,11 @@
+import { useReport } from '@/hooks';
 import { Card } from '@/ui/card';
 import { CircularProgressGauge } from '@/ui/circular-progress-gauge';
 import { LinearProgressBar } from '@/ui/linear-progress-bar';
 
 export const PitchScore = () => {
+  const { report } = useReport();
+
   return (
     <Card className="flex gap-6 lg:gap-12 xl:gap-24 lg:items-center flex-col-reverse lg:flex-row mb-5 p-4">
       <div className="flex-1 ">
@@ -29,7 +32,7 @@ export const PitchScore = () => {
         <p className="text-center text- font-semibold mb-2.5 lg:mb-5">
           Total Score
         </p>
-        <CircularProgressGauge value={59} max={100} />
+        <CircularProgressGauge value={report?.score || 0} max={100} />
       </div>
     </Card>
   );

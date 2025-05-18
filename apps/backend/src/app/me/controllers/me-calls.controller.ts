@@ -11,13 +11,15 @@ import {
 import { AgentsService } from '../../agents/agents.service';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 import { CallsService } from '../../calls/calls.service';
-import { CreateMyCallDto } from './me-call.dto';
+import { CreateMyCallDto } from './me-calls.dto';
+import { TranscriptionsService } from '../../transcriptions/transcriptions.service';
 
 @Controller('/me/calls')
-export class MeCallController {
+export class MeCallsController {
   constructor(
     private readonly callsService: CallsService,
-    private readonly agentsService: AgentsService
+    private readonly agentsService: AgentsService,
+    private readonly transcriptionService: TranscriptionsService
   ) {}
 
   @Post('/')
@@ -60,6 +62,22 @@ export class MeCallController {
     >;
 
     return { ...call, agent: providerOmittedAgent };
+  }
+
+  @Post('/:callId/transcriptions')
+  public async listMyCallTranscription(
+    @Param('callId') callId: string,
+    @CurrentUser() user: User,
+    @Query() { page }: PaginationRequest
+  ) {
+    const transcriptions = await this.transcriptionService.listTranscriptions({
+      page,
+      limit: 250,
+      filter: { callId, userId: user.id },
+      sort: { createdAt: -1 },
+    });
+
+    return transcriptions;
   }
 
   @Post('/:callId/rtvi/connect')

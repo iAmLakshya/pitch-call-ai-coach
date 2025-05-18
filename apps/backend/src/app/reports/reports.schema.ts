@@ -33,6 +33,9 @@ export class ReportModel extends BaseModel implements Report {
   @Prop({ required: true, type: mongoose.Schema.Types.Int32, default: 0 })
   score: number;
 
+  @Prop({ required: true, type: mongoose.Schema.Types.Int32 })
+  maxScore: number;
+
   @Prop({
     required: true,
     type: mongoose.Schema.Types.ObjectId,

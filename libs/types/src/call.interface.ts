@@ -39,6 +39,7 @@ export interface Call extends BaseEntity {
 
   duration?: number;
 
+  reportId?: string;
   score?: number;
 }
 

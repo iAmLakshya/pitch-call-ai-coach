@@ -112,7 +112,11 @@ export class CallsService {
 
   public async updateCall(
     callId: string,
-    payload: UpdateCallDto & { duration?: number; score?: number }
+    payload: UpdateCallDto & {
+      duration?: number;
+      score?: number;
+      reportId?: string;
+    }
   ): Promise<Call> {
     return this.callsRepository.update(callId, { ...payload });
   }
