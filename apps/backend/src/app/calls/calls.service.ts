@@ -7,7 +7,6 @@ import {
   PaginationRequest,
   PaginationResult,
   RTVIConnectResponse,
-  UserCallDetails,
   UserStatus,
 } from '@/types';
 import {
@@ -16,10 +15,10 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 import { AgentsService } from '../agents/agents.service';
+import { PipecatCloudProvider } from '../core/external/pipecat/pipecat-cloud.provider';
 import { UsersService } from '../users/users.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import { CallsRepository } from './calls.repository';
-import { PipecatCloudProvider } from '../core/external/pipecat/pipecat-cloud.provider';
 
 @Injectable()
 export class CallsService {
@@ -113,7 +112,7 @@ export class CallsService {
 
   public async updateCall(
     callId: string,
-    payload: UpdateCallDto & { duration?: number }
+    payload: UpdateCallDto & { duration?: number; score?: number }
   ): Promise<Call> {
     return this.callsRepository.update(callId, { ...payload });
   }

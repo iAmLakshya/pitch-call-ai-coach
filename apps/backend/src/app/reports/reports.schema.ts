@@ -1,4 +1,11 @@
-import { Report, ReportStatus, ReportType, RubricItemEvaluated } from '@/types';
+import {
+  BusinessInvestmentStage,
+  Report,
+  ReportBusinessProfile,
+  ReportStatus,
+  ReportType,
+  RubricItemEvaluated,
+} from '@/types';
 import { Prop, Schema } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
 import { BaseModel } from '../core/database/base.model';
@@ -6,12 +13,24 @@ import { createSchema } from '../core/database/base.schema';
 import { DatabaseModel } from '../core/database/database.models';
 import { RubricItemEvaluatedModel } from '../rubrics/rubrics.schema';
 
+export class ReportBusinessProfileModel implements ReportBusinessProfile {
+  @Prop({ required: true, type: String })
+  name: string;
+  @Prop({ required: true, type: String })
+  description: string;
+  @Prop({ required: true, type: String })
+  sector: string;
+  @Prop({ required: true, type: String })
+  ask: string;
+  @Prop({ required: true, type: String, enum: BusinessInvestmentStage })
+  investmentStage: BusinessInvestmentStage;
+}
 @Schema({ timestamps: true })
 export class ReportModel extends BaseModel implements Report {
   @Prop({ required: true, enum: ReportType, type: String })
   type: ReportType;
 
-  @Prop({ required: true, type: Number, default: 0 })
+  @Prop({ required: true, type: mongoose.Schema.Types.Int32, default: 0 })
   score: number;
 
   @Prop({
@@ -21,11 +40,14 @@ export class ReportModel extends BaseModel implements Report {
   })
   rubricId: string;
 
-  //   @Prop({})
-  //   rubric?: Rubric;
+  @Prop({ required: true, type: String })
+  rubricVersion: string;
 
   @Prop({ required: true, type: [RubricItemEvaluatedModel] })
-  evaluatedItems: RubricItemEvaluatedModel[];
+  evaluatedItems: RubricItemEvaluated[];
+
+  @Prop({ required: true, type: ReportBusinessProfileModel })
+  businessProfile: ReportBusinessProfile;
 
   @Prop({ required: true, enum: ReportStatus, type: String })
   status: ReportStatus;

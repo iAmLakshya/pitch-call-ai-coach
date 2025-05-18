@@ -14,3 +14,4 @@ export * from './reports.interface';
 export * from './rubrics.interface';
 export * from './task-queue-provider.interface';
 export * from './communication.interface';
+export * from './business-profile.interface';

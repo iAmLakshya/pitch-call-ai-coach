@@ -1,13 +1,15 @@
-import { Prop, Schema } from '@nestjs/mongoose';
-import { createSchema } from '../core/database/base.schema';
-import { BaseModel } from '../core/database/base.model';
 import {
+  BusinessInvestmentStage,
   Rubric,
   RubricItem,
   RubricItemEvaluated,
+  RubricItemEvaluationStatus,
   RubricItemScoreReference,
   RubricItemWeightage,
 } from '@/types';
+import { Prop, Schema } from '@nestjs/mongoose';
+import { BaseModel } from '../core/database/base.model';
+import { createSchema } from '../core/database/base.schema';
 
 export class RubricItemScoreReferenceModel implements RubricItemScoreReference {
   @Prop({ required: true, type: Number })
@@ -19,8 +21,8 @@ export class RubricItemScoreReferenceModel implements RubricItemScoreReference {
 export class RubricItemWeightageModel implements RubricItemWeightage {
   @Prop({ required: true, type: Number })
   value: number;
-  @Prop({ required: true, type: String })
-  category: string;
+  @Prop({ required: true, type: String, enum: BusinessInvestmentStage })
+  investmentStage: BusinessInvestmentStage;
 }
 
 export class RubricItemModel implements RubricItem {
@@ -33,7 +35,7 @@ export class RubricItemModel implements RubricItem {
   @Prop({ required: true, type: [RubricItemScoreReferenceModel] })
   reference: RubricItemScoreReferenceModel[];
   @Prop({ required: true, type: [RubricItemWeightageModel] })
-  weightage: RubricItemWeightageModel[];
+  weightage: RubricItemWeightage[];
 
   @Prop({ required: true, type: [String] })
   notes: string[];
@@ -45,10 +47,20 @@ export class RubricItemEvaluatedModel
 {
   @Prop({ required: true, type: String })
   feedback: string;
+  @Prop({ required: true, type: String })
+  observation: string;
   @Prop({ required: true, type: Number, default: 0 })
   score: number;
   @Prop({ required: true, type: String })
   evaluationTaskId: string; // To Track progress of  report generation
+
+  @Prop({
+    required: true,
+    type: String,
+    enum: RubricItemEvaluationStatus,
+    default: RubricItemEvaluationStatus.PENDING,
+  })
+  status: RubricItemEvaluationStatus;
 }
 
 @Schema({ timestamps: true })

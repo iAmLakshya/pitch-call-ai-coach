@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
-import { ReportsService } from './reports.service';
 import { PaginationRequest } from '@/types';
-import { GenerateReportDto } from './reports.dto';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiOnly } from '../auth/decorators/api-only.decorator';
+import { Public } from '../auth/decorators/public.decorator';
+import { GenerateReportDto } from './reports.dto';
+import { ReportsService } from './reports.service';
 
 @Controller('/reports')
 export class ReportsController {
@@ -14,20 +15,21 @@ export class ReportsController {
   }
 
   @Post('/')
+  @Public()
   public async generateReport(@Body() body: GenerateReportDto) {
     return this.reportsService.generateReport(body);
   }
 
   @Get('/:reportId')
-  public async getReportById(@Query('reportId') reportId: string) {
+  public async getReportById(@Param('reportId') reportId: string) {
     return this.reportsService.getReportById(reportId);
   }
 
   @Post('/:reportId/evaluate/:evaluationTaskId')
   @ApiOnly()
   public async evaluateReportTask(
-    @Query('reportId') reportId: string,
-    @Query('evaluationTaskId') evaluationTaskId: string
+    @Param('reportId') reportId: string,
+    @Param('evaluationTaskId') evaluationTaskId: string
   ) {
     return this.reportsService.evaluateReportTask(reportId, evaluationTaskId);
   }

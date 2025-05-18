@@ -1,7 +1,7 @@
 import { registerAs } from '@nestjs/config';
 
 export default registerAs('google_cloud', () => ({
-  projectId: process.env['GOOGLE_CLOUD_PROJECT_ID'],
+  project_id: process.env['GOOGLE_CLOUD_PROJECT_ID'],
   location: process.env['GOOGLE_CLOUD_PROJECT_LOCATION'],
   queue_location: process.env['GOOGLE_CLOUD_QUEUE_LOCATION'],
   credentials: JSON.parse(

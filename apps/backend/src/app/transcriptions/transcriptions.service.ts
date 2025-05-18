@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { CallsService } from '../calls/calls.service';
 import { CreateTranscriptionDto } from './transcriptions.dto';
 import { TranscriptionsRepository } from './transcriptions.repository';
-
+import moment from 'moment';
 @Injectable()
 export class TranscriptionsService {
   constructor(
@@ -47,7 +47,9 @@ export class TranscriptionsService {
     for (const item of transcriptionItems.sort(
       (a, b) => a.createdAt.getTime() - b.createdAt.getTime()
     )) {
-      compiledTranscription += `**[${item.createdAt} - ${item.role}]:** ${item.content}\n\n`;
+      compiledTranscription += `**[${moment(item.createdAt).format(
+        'hh:mm:ss'
+      )} - ${item.role}]:** ${item.content}\n\n`;
     }
 
     return compiledTranscription;

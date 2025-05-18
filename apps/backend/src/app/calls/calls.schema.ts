@@ -58,6 +58,9 @@ export class CallModel extends BaseModel implements Call {
 
   @Prop({ type: mongoose.Schema.Types.Int32 })
   duration?: number;
+
+  @Prop({ type: mongoose.Schema.Types.Int32 })
+  score?: number;
 }
 
 export type callDocument = CallModel & Document;

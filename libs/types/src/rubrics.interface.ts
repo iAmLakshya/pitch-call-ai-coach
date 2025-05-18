@@ -1,4 +1,5 @@
 import { BaseEntity } from './base.interface';
+import { BusinessInvestmentStage } from './business-profile.interface';
 
 export interface RubricItemScoreReference {
   score: number;
@@ -7,7 +8,7 @@ export interface RubricItemScoreReference {
 
 export interface RubricItemWeightage {
   value: number; // 0-100
-  category: string;
+  investmentStage: BusinessInvestmentStage;
 }
 
 export interface RubricItem {
@@ -19,9 +20,16 @@ export interface RubricItem {
   notes: string[];
 }
 
+export enum RubricItemEvaluationStatus {
+  PENDING = 'pending',
+  IN_PROGRESS = 'in_progress',
+  COMPLETED = 'completed',
+}
 export interface RubricItemEvaluated extends RubricItem {
+  observation: string;
   feedback: string;
   score: number;
+  status: RubricItemEvaluationStatus;
   evaluationTaskId: string; // To Track progress of  report generation
 }
 export interface Rubric extends BaseEntity {
@@ -36,4 +44,10 @@ export interface CreateRubricsRequest {
   version: string;
   description?: string;
   items: RubricItem[];
+}
+
+export interface RubricLLMResponse {
+  observation: string; // What did LLM data points did llm observe from the call for this parameter?
+  feedback: string; // What are the feedbacks for this parameter for user to improve their score in context to their call transcription. Feedbacks are optional and can be empty if there are no feedbacks.
+  score: number; // Score for this parameter. Score is a number between 0 and 100.
 }

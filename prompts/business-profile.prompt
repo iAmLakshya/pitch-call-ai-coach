@@ -1,0 +1,33 @@
+Analyze the following pitch transcription between a user and an AI VC agent. Based on the conversation, extract the following information and return it as a JSON object:
+
+1.  **name**: The name of the company.
+2.  **description**: A concise description of what the company does, its product, or service.
+3.  **sector**: The industry or market sector the company operates in.
+4.  **ask**: The amount of funding the company is seeking.
+5.  **investmentStage**: The current investment stage of the company. This must be one of the following exact values:
+    * 'pre_seed'
+    * 'seed'
+    * 'series_a'
+    * 'series_b'
+    * 'series_c'
+    * 'series_d'
+    * 'late_stage'
+
+The output should be a single JSON object conforming to the following structure:
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "sector": "string",
+  "ask": "string",
+  "investmentStage": "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "late_stage"
+}
+```
+
+Important:
+- Strive to infer the investmentStage based on clues like the funding amount, company maturity, or stated round.
+- Ensure the investmentStage value is strictly one of the provided enum options.
+- The "ask" should be a string representing the funding amount, including currency if mentioned (e.g., "$500k", "€1 million").
+
+Here is the pitch transcription:

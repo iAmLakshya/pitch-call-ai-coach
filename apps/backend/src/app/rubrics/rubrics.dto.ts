@@ -1,8 +1,13 @@
-import { CreateRubricsRequest, RubricItem } from '@/types';
+import {
+  BusinessInvestmentStage,
+  CreateRubricsRequest,
+  RubricItem,
+} from '@/types';
 import { PartialType } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsArray,
+  IsEnum,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -29,9 +34,9 @@ export class RubricItemWeightageDto {
   @Max(100)
   value: number;
 
-  @IsString()
+  @IsEnum(BusinessInvestmentStage)
   @IsNotEmpty()
-  category: string;
+  investmentStage: BusinessInvestmentStage;
 }
 
 export class RubricItemDto implements RubricItem {

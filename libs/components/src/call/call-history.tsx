@@ -6,7 +6,7 @@ import { Input } from '@/ui/input';
 import { PaginateResults } from '@/ui/pagination';
 import { getValueColor } from '@/utils';
 import { formatTime } from '@/utils/format-time';
-import { SearchIcon } from 'lucide-react';
+import { Loader2Icon, SearchIcon } from 'lucide-react';
 import moment from 'moment';
 import Link from 'next/link';
 import { useMemo } from 'react';
@@ -62,7 +62,7 @@ export const CallItem = ({ call, className, ...props }: CallItemProps) => {
       <Link href={`/calls/${call.id}`}>
         <div className="flex items-center gap-4">
           <Avatar className="size-16">
-            <AvatarImage src={call?.agent.displayImage || ''} />
+            <AvatarImage src={call?.agent?.profile?.displayImage || ''} />
           </Avatar>
           <div className="flex-1">
             <p className="text-xs text-gray-500">
@@ -75,12 +75,19 @@ export const CallItem = ({ call, className, ...props }: CallItemProps) => {
           </div>
 
           <div>
-            <span
-              className="text-xs px-2 py-0.5 text-white rounded-full"
-              style={{ backgroundColor: scoreColor }}
-            >
-              {call?.score || 0}/100
-            </span>
+            {call?.score ? (
+              <span
+                className="text-xs px-2 py-0.5 text-white rounded-full"
+                style={{ backgroundColor: scoreColor }}
+              >
+                {call?.score || 0}/100
+              </span>
+            ) : (
+              <span className="text-xs px-2 py-0.5  rounded-full bg-gray-200 text-gray-600 flex gap-1 items-center">
+                <Loader2Icon className="text-sm animate-spin" size={14} />{' '}
+                Processing
+              </span>
+            )}
           </div>
         </div>
       </Link>
