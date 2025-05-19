@@ -179,7 +179,7 @@ async def main(room_url: str, token: str, body: dict):
 
     task = PipelineTask(
         pipeline,
-        idle_timeout_secs=120,
+        idle_timeout_secs=30,
         cancel_on_idle_timeout=False,
         params=PipelineParams(
             allow_interruptions=True,
@@ -194,7 +194,6 @@ async def main(room_url: str, token: str, body: dict):
         logger.debug("Client ready event received")
         await updateEventOnBackend(callId, "client_ready")
         await rtvi.set_bot_ready()
-        await task.queue_frames([TTSSpeakFrame(f"Hi!")])
 
     @rtvi.event_handler("on_bot_started")
     async def on_client_ready(rtvi):
@@ -205,9 +204,9 @@ async def main(room_url: str, token: str, body: dict):
     # Add event handler for idle timeout
     @task.event_handler("on_idle_timeout")
     async def on_idle_timeout(task):
-        logger.info("Conversation has been idle for 2 minutes")
+        logger.info("Conversation has been idle for 30 sec")
         # Add a farewell message
-        await task.queue_frame(TTSSpeakFrame("I haven't heard from you in a while. Goodbye!"))
+        # await task.queue_frame(TTSSpeakFrame("I haven't heard from you in a while. Goodbye!"))
         # Then end the conversation gracefully
         await updateEventOnBackend(callId, "on_idle_timeout")
         await task.stop_when_done()

@@ -31,7 +31,6 @@ export class UsersService {
       status: UserStatus.ACTIVE,
     });
 
-    console.log(createUserDto.password);
     // Create user in Firebase Auth
     await this.authService.createUser({
       id: newUser.id,
