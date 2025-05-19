@@ -109,14 +109,17 @@ export class CallsService {
         payload.event === 'on_participant_left')
     ) {
       // Initiate report generation
-      await this.reportsService.generateReport({
+      const report = await this.reportsService.generateReport({
         callId,
         rubricId: `6828e03487532100febba602`,
       });
 
+      console.log('report generated', report.id);
+
       return await this.updateCall(callId, {
         status: CallStatus.COMPLETED,
         duration: Math.round((Date.now() - call.createdAt.getTime()) / 1000),
+        reportId: report.id,
       });
     }
     return call;
