@@ -109,10 +109,10 @@ export class CallsService {
         payload.event === 'on_participant_left')
     ) {
       // Initiate report generation
-      // await this.reportsService.generateReport({
-      //   callId,
-      //   rubricId: `6828e03487532100febba602`,
-      // });
+      await this.reportsService.generateReport({
+        callId,
+        rubricId: `6828e03487532100febba602`,
+      });
 
       return await this.updateCall(callId, {
         status: CallStatus.COMPLETED,
