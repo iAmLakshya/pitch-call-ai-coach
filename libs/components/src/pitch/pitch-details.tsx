@@ -1,14 +1,13 @@
+import { useCall, useReport } from '@/hooks';
+import { ReportStatus } from '@/types';
+import { Card } from '@/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/tabs';
+import { Loader2Icon } from 'lucide-react';
+import moment from 'moment';
+import { useEffect } from 'react';
 import { PitchFeedbacks } from './pitch-feedbacks';
-import { PitchImprovementAreas } from './pitch-improvement-areas';
 import { PitchScore } from './pitch-score';
 import { PitchSummary } from './pitch-summary';
-import { useCall, useReport, useApiPoller } from '@/hooks';
-import { Report, ReportStatus } from '@/types';
-import moment from 'moment';
-import { Card } from '@/ui/card';
-import { Loader2Icon } from 'lucide-react';
-import { useCallback, useEffect } from 'react';
 
 export const PitchDetails = () => {
   const { report, loading, refresh } = useReport();
@@ -23,7 +22,7 @@ export const PitchDetails = () => {
         refresh?.();
         console.log('refreshing report');
       }
-    }, 2000);
+    }, 1000);
 
     return () => clearInterval(timer);
   }, [report]);
