@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { TranscriptionsModule } from '../transcriptions/transcriptions.module';
 import { CallsController } from './calls.controller';
 import { CallsProvider } from './calls.provider';
@@ -7,9 +7,16 @@ import { CallsService } from './calls.service';
 import { UsersModule } from '../users/users.module';
 import { AgentsModule } from '../agents/agents.module';
 import { PipecatModule } from '../core/external/pipecat/pipecat.module';
+import { ReportsModule } from '../reports/reports.module';
 
 @Module({
-  imports: [TranscriptionsModule, UsersModule, AgentsModule, PipecatModule],
+  imports: [
+    forwardRef(() => ReportsModule),
+    TranscriptionsModule,
+    UsersModule,
+    AgentsModule,
+    PipecatModule,
+  ],
   controllers: [CallsController],
   providers: [CallsService, CallsRepository, CallsProvider],
   exports: [CallsService, CallsRepository],

@@ -1,9 +1,14 @@
+'use client';
+import { useCall } from '@/hooks';
 import { useLiveCallSession } from '@/hooks/use-live-call-session';
 import { RTVIEvent } from '@pipecat-ai/client-js';
 import { useRTVIClientEvent } from '@pipecat-ai/client-react';
+import { useRouter } from 'next/navigation';
 
 export const RTVIStatusUpdater = () => {
+  const { callId } = useCall();
   const { setStatus } = useLiveCallSession();
+  const router = useRouter();
 
   useRTVIClientEvent(RTVIEvent.BotReady, () => {
     console.debug('BotReady');
@@ -18,10 +23,12 @@ export const RTVIStatusUpdater = () => {
     setStatus((prev) => ({
       ...prev,
       disconnected: true,
-      connected: true,
+      connected: false,
       connecting: false,
       botReady: false,
     }));
+
+    router.replace(`/calls/${callId}`);
   });
 
   useRTVIClientEvent(RTVIEvent.BotDisconnected, () => {

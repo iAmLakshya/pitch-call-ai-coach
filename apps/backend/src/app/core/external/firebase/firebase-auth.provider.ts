@@ -1,6 +1,6 @@
-import { Injectable, NotImplementedException, Provider } from '@nestjs/common';
-import { FirebaseService } from './firebase.service';
 import { IAuthProvider } from '@/types';
+import { Injectable, NotImplementedException } from '@nestjs/common';
+import { FirebaseService } from './firebase.service';
 
 @Injectable()
 export class FirebaseAuthProvider implements IAuthProvider {

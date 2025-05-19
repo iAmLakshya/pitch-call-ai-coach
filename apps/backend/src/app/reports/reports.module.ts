@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { CallsModule } from '../calls/calls.module';
 import { ReportsController } from './reports.controller';
 import { TaskQueueModule } from '../core/taskQueue/taskQueue.module';
@@ -11,7 +11,7 @@ import { TranscriptionsModule } from '../transcriptions/transcriptions.module';
 
 @Module({
   imports: [
-    CallsModule,
+    forwardRef(() => CallsModule),
     TaskQueueModule,
     RubricsModule,
     LLMModule,

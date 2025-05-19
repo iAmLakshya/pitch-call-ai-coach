@@ -11,6 +11,8 @@ import {
 } from '@/types';
 import {
   BadRequestException,
+  forwardRef,
+  Inject,
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
@@ -19,6 +21,7 @@ import { PipecatCloudProvider } from '../core/external/pipecat/pipecat-cloud.pro
 import { UsersService } from '../users/users.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import { CallsRepository } from './calls.repository';
+import { ReportsService } from '../reports/reports.service';
 
 @Injectable()
 export class CallsService {
@@ -26,7 +29,9 @@ export class CallsService {
     private readonly callsRepository: CallsRepository,
     private readonly agentsService: AgentsService,
     private readonly usersService: UsersService,
-    private readonly callPlatformService: PipecatCloudProvider
+    private readonly callPlatformService: PipecatCloudProvider,
+    @Inject(forwardRef(() => ReportsService))
+    private readonly reportsService: ReportsService
   ) {}
 
   public async createCall(payload: CreateCallDto): Promise<Call> {
@@ -102,11 +107,18 @@ export class CallsService {
       call.status === CallStatus.IN_PROGRESS &&
       (payload.event === 'on_bot_completed' ||
         payload.event === 'on_participant_left')
-    )
+    ) {
+      // Initiate report generation
+      // await this.reportsService.generateReport({
+      //   callId,
+      //   rubricId: `6828e03487532100febba602`,
+      // });
+
       return await this.updateCall(callId, {
         status: CallStatus.COMPLETED,
         duration: Math.round((Date.now() - call.createdAt.getTime()) / 1000),
       });
+    }
     return call;
   }
 

@@ -12,7 +12,12 @@ import {
   RubricItemEvaluationStatus,
 } from '@/types';
 import { mapToClosestAvailableInvestmentStage } from '@/utils';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { z } from 'genkit';
 import { CallsService } from '../calls/calls.service';
@@ -26,11 +31,14 @@ import { ReportsRepository } from './reports.repository';
 export class ReportsService {
   constructor(
     private readonly reportsRepository: ReportsRepository,
+    @Inject(forwardRef(() => CallsService))
     private readonly callsService: CallsService,
     private readonly taskQueueService: TaskQueueService,
     private readonly rubricsService: RubricsService,
     private readonly llmService: LLMService,
     private readonly configService: ConfigService,
+
+    @Inject(forwardRef(() => TranscriptionsService))
     private readonly transcriptionsService: TranscriptionsService
   ) {}
 
