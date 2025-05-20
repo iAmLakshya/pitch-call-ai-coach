@@ -44,14 +44,14 @@ export const PitchFeedbackItem = ({
       <CollapsibleTrigger className="group cursor-pointer text-gray-800 hover:text-gray-900  font-medium py-5 flex items-center justify-space w-full ">
         <span className="flex-1 text-left flex gap-1.5 items-center justify-between">
           {parameter}
-          {score && maxScore && (
+          {score && maxScore ? (
             <span
               className="text-sm ml-2 font-semibold"
               style={{ color: getValueColor((score * 100) / maxScore) }}
             >
               {score}/{maxScore}
             </span>
-          )}
+          ) : null}
         </span>
         <span className="transition-all group-data-[state=open]:rotate-90">
           <ChevronRightIcon />
