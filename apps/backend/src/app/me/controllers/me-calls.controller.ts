@@ -64,7 +64,7 @@ export class MeCallsController {
     return { ...call, agent: providerOmittedAgent };
   }
 
-  @Post('/:callId/transcriptions')
+  @Get('/:callId/transcriptions')
   public async listMyCallTranscription(
     @Param('callId') callId: string,
     @CurrentUser() user: User,

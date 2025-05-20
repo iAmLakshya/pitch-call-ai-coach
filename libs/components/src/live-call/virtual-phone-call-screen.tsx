@@ -14,7 +14,7 @@ export const CallScreen = () => {
   const { status } = useLiveCallSession();
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-between p-5 bg-gradient-to-br  from-sky-900  to-blue-950 text-gray-800">
+    <div className="w-full h-full flex flex-col items-center justify-around md:justify-between p-5 bg-gradient-to-br  from-sky-900  to-blue-950 text-gray-800">
       {/* Top: Caller Info */}
       <div className="flex flex-col items-center mt-10">
         <div
@@ -31,13 +31,13 @@ export const CallScreen = () => {
         <LiveCallTimer />
       </div>
 
-      <div className=" flex-1 w-full overflow-hidden">
+      <div className=" flex-1 w-full overflow-hidden hidden">
         {/* {isDisconnected ? null : <AudioVisualizer />} */}
         {/* <VoiceIndicator /> */}
       </div>
 
       {/* Bottom: Call Controls */}
-      {status?.connected || status?.connecting ? (
+      {!status?.connected || status?.connecting ? (
         <div className=" w-full max-w-xs mb-5 flex gap-5 justify-center">
           <CallTranscriptionButton />
 

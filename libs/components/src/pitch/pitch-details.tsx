@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { PitchFeedbacks } from './pitch-feedbacks';
 import { PitchScore } from './pitch-score';
 import { PitchSummary } from './pitch-summary';
+import { PitchTranscription } from './pitch-trancription';
 
 export const PitchDetails = () => {
   const { report, loading, refresh } = useReport();
@@ -90,12 +91,12 @@ const ReportData = () => {
             >
               Summary
             </TabsTrigger> */}
-          {/* <TabsTrigger
+          <TabsTrigger
             value="transcription"
             className="rounded-full  h-8 text-white data-[state=active]:text-black"
           >
             Transcription
-          </TabsTrigger> */}
+          </TabsTrigger>
         </TabsList>
       </div>
       <TabsContent value="score">
@@ -109,7 +110,9 @@ const ReportData = () => {
           <PitchSummary />
           <PitchFeedbacks />
         </TabsContent> */}
-      {/* <TabsContent value="transcription"></TabsContent> */}
+      <TabsContent value="transcription">
+        <PitchTranscription />
+      </TabsContent>
     </Tabs>
   );
 };
