@@ -37,7 +37,7 @@ export const CallScreen = () => {
       </div>
 
       {/* Bottom: Call Controls */}
-      {!status?.connected || status?.connecting ? (
+      {status?.connected || status?.connecting ? (
         <div className=" w-full max-w-xs mb-5 flex gap-5 justify-center">
           <CallTranscriptionButton />
 
@@ -75,7 +75,7 @@ export const CallTranscriptionButton = () => {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger
-          className={`flex flex-col items-center justify-center p-3 size-16 rounded-full bg-gray-500 shadow-md hover:bg-gray-700 transition cursor-pointer active:bg-gray-800 active:shadow-none `}
+          className={`hidden md:flex flex-col items-center justify-center p-3 size-16 rounded-full bg-gray-500 shadow-md hover:bg-gray-700 transition cursor-pointer active:bg-gray-800 active:shadow-none `}
           onClick={toggleTranscription}
         >
           <span className="text-lg text-white">
