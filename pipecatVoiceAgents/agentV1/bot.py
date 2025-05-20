@@ -25,6 +25,8 @@ from pipecat.services.gemini_multimodal_live.gemini import \
   GeminiMultimodalLiveLLMService, InputParams, ContextWindowCompressionParams, GeminiMultimodalLiveContext
 from pipecat.transports.services.daily import DailyParams, DailyTransport
 from pipecatcloud.agent import DailySessionArguments
+from pipecat.transcriptions.language import Language
+from pipecat.audio.filters.krisp_filter import KrispFilter
 
 load_dotenv(override=True)
 
@@ -126,11 +128,12 @@ async def main(room_url: str, token: str, body: dict):
         token,
         "Voice AI Bot",
         DailyParams(
+            audio_in_filter=KrispFilter(), 
           audio_in_sample_rate=16000,
           audio_out_sample_rate=24000,
             audio_out_enabled=True,
             vad_enabled=True,
-            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=0.7)),
+            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=1)),
             vad_audio_passthrough=True,
         ),
     )
@@ -141,7 +144,9 @@ async def main(room_url: str, token: str, body: dict):
         transcribe_user_audio=True,
         transcribe_model_audio=True,
         system_instruction=prompt,
-        params=InputParams(context_window_compression=ContextWindowCompressionParams(enabled=True)),
+        params=InputParams(
+          language=Language.EN_US,
+          context_window_compression=ContextWindowCompressionParams(enabled=True)),
         tools=[{"google_search": {}}],
     )
 
@@ -183,8 +188,8 @@ async def main(room_url: str, token: str, body: dict):
         cancel_on_idle_timeout=False,
         params=PipelineParams(
             allow_interruptions=True,
-            enable_metrics=True,
-            enable_usage_metrics=True,
+            enable_metrics=False,
+            enable_usage_metrics=False,
         ),
         observers=[RTVIObserver(rtvi)],
     )

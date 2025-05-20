@@ -1,4 +1,4 @@
 pipecatcloud
-pipecat-ai[google,openai,daily,silero] @ git+https://github.com/pipecat-ai/pipecat@main
+pipecat-ai[google,openai,daily,silero,krisp] @ git+https://github.com/pipecat-ai/pipecat@main
 # pipecat-ai[openai,google,daily,deepgram,cartesia,silero]
 python-dotenv
