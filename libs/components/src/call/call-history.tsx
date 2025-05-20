@@ -23,10 +23,8 @@ export const CallHistory = () => {
   );
   if (loading) return 'Loading';
 
-  const setCurrentPage = () => {
-    if (!response?.pagination?.nextPage) return;
-
-    reload(undefined, { page: response?.pagination?.nextPage });
+  const setCurrentPage = (page: number) => {
+    reload(undefined, { page });
     return;
   };
 
