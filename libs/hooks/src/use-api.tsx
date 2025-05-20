@@ -2,11 +2,13 @@ import { ApiError, ApiResponse, HttpMethod } from '@/types';
 import { apiClient } from '@/utils/api-client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-interface UseApiOptions<T> {
+interface UseApiOptions<X, T> {
   onSuccess?: (data: T) => void;
   onError?: (error: ApiError) => void;
   initialData?: T;
   autoFetch?: boolean;
+  requestData?: X;
+  params?: Record<string, any>;
 }
 
 interface UseApiState<T> {
@@ -18,7 +20,7 @@ interface UseApiState<T> {
 export function useApi<RequestData = any, ResponseData = any>(
   endpoint: string,
   method: HttpMethod = HttpMethod.GET,
-  options: UseApiOptions<ResponseData> = {}
+  options: UseApiOptions<RequestData, ResponseData> = {}
 ) {
   const { onSuccess, onError, initialData = null, autoFetch = false } = options;
 
@@ -90,7 +92,10 @@ export function useApi<RequestData = any, ResponseData = any>(
   );
 
   // Memoized reload function
-  const reload = useCallback(() => executeRequest(), [executeRequest]);
+  const reload = useCallback(
+    (r?: RequestData, p?: Record<string, any>) => executeRequest(r, p),
+    [executeRequest]
+  );
 
   // Effect for auto-fetching, with memoized dependencies
   useEffect(() => {
@@ -99,7 +104,10 @@ export function useApi<RequestData = any, ResponseData = any>(
     if (memoizedOptions.autoFetch && method === 'GET') {
       (async () => {
         try {
-          const data = await executeRequest();
+          const data = await executeRequest(
+            options.requestData,
+            options.params
+          );
           if (isMounted) {
             setState({ data, error: null, loading: false });
           }

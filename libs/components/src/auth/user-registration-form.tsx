@@ -11,7 +11,6 @@ import {
 } from '@/ui/form';
 import { Input } from '@/ui/input';
 import { PasswordInput } from '@/ui/password-input';
-import { getFirebaseAuthErrorMessage } from '@/utils';
 import { apiClient } from '@/utils/api-client';
 import { getFirebaseClientAuth } from '@/utils/firebase/client';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -77,10 +76,11 @@ export const UserRegistrationForm = () => {
       );
       await createSession?.(() => toast.dismiss(loaderNotification));
     } catch (err: any) {
-      console.error(err);
-      toast.error(
-        getFirebaseAuthErrorMessage(err.code, 'Login Failed, please try again.')
-      );
+      let errorMessage = 'There was an issue creating your account';
+      if (err?.data?.error === 'Conflict') {
+        errorMessage = 'Account already exists with provided email address';
+      }
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }

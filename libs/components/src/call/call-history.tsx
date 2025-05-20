@@ -12,14 +12,21 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 
 export const CallHistory = () => {
-  const { data: response, loading } = useApi<
-    any,
-    PaginationResult<UserCallDetails>
-  >('/me/calls', HttpMethod.GET, { autoFetch: true });
+  const {
+    data: response,
+    loading,
+    reload,
+  } = useApi<any, PaginationResult<UserCallDetails>>(
+    '/me/calls',
+    HttpMethod.GET,
+    { autoFetch: true }
+  );
   if (loading) return 'Loading';
 
   const setCurrentPage = () => {
     if (!response?.pagination?.nextPage) return;
+
+    reload(undefined, { page: response?.pagination?.nextPage });
     return;
   };
 
@@ -82,10 +89,14 @@ export const CallItem = ({ call, className, ...props }: CallItemProps) => {
               >
                 {call?.score || 0}/100
               </span>
-            ) : (
+            ) : call?.status === 'completed' ? (
               <span className="text-xs px-2 py-0.5  rounded-full bg-gray-200 text-gray-600 flex gap-1 items-center">
                 <Loader2Icon className="text-sm animate-spin" size={14} />{' '}
                 Processing
+              </span>
+            ) : (
+              <span className="text-xs px-2 py-0.5 bg-gray-200 text-gray-600 rounded-full capitalize">
+                {call?.status?.split('_')?.join(' ')}
               </span>
             )}
           </div>

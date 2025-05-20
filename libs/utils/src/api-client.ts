@@ -96,10 +96,11 @@ export class ApiClient {
       if (axios.isAxiosError(error)) {
         return Promise.reject(this.normalizeError(error));
       }
-      return Promise.reject({
-        message:
-          error instanceof Error ? error.message : 'Unknown error occurred',
-      });
+      return Promise.reject(error);
+      //  return Promise.reject({
+      //    message:
+      //      error instanceof Error ? error.message : 'Unknown error occurred',
+      //  });
     }
   }
 

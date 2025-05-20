@@ -16,6 +16,7 @@ export const StartCall = ({ agentId, ...props }: StartCallProps) => {
   );
 
   const onClick = async () => {
+    if (loading) return;
     const call = await execute({ agentId });
     router.push(`/calls/${call.id}/session`);
   };

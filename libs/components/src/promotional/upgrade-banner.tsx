@@ -1,13 +1,27 @@
 'use client';
 import { Button } from '@/ui/button';
 import { XIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export const UpgradeToPremiumBanner = () => {
   const [visible, setVisible] = useState(true);
   const handleClose = () => {
     setVisible(false);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('testUpgradeToPremiumBanner', 'false');
+    }
   };
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const testUpgradeToPremiumBanner = window.localStorage.getItem(
+        'testUpgradeToPremiumBanner'
+      );
+      if (testUpgradeToPremiumBanner === 'false') {
+        setVisible(false);
+      }
+    }
+  }, []);
   if (!visible) return null;
   return (
     <div className="bg-primary p-4 lg:p-6 rounded-lg text-white flex gap-4 relative pr-36 overflow-clip">
@@ -18,7 +32,7 @@ export const UpgradeToPremiumBanner = () => {
         <XIcon />
       </button>
       <div className="flex-1">
-        <p className="font-semibold md:text-lg">pitchto.cv Premium</p>
+        <p className="font-semibold md:text-lg">pitchto.vc Premium</p>
         <p className="text-sm mt-1 text-gray-100">
           Go premium for more sessions and faster growth.
         </p>

@@ -63,7 +63,7 @@ export function CallListDataTable() {
           <div className="flex  items-center">
             <Avatar className="size-12">
               <AvatarImage
-                src={agent?.displayImage || ''}
+                src={agent?.profile?.description || ''}
                 className="size-12 rounded-full"
               />
               <AvatarFallback>
@@ -78,7 +78,7 @@ export function CallListDataTable() {
                 className="block text-xs text-gray-600 truncate line-clamp-1 max-w-xs"
                 style={{ maxWidth: '20rem' }}
               >
-                {agent?.description}
+                {agent?.profile?.description}
               </span>
             </div>
           </div>

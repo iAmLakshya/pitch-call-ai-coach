@@ -1,8 +1,8 @@
 import { useCall, useReport } from '@/hooks';
-import { ReportStatus } from '@/types';
+import { ReportStatus, RubricItemEvaluationStatus } from '@/types';
 import { Card } from '@/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/tabs';
-import { Loader2Icon } from 'lucide-react';
+import { CheckCircle2Icon, Loader2Icon, XCircleIcon } from 'lucide-react';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { PitchFeedbacks } from './pitch-feedbacks';
@@ -60,7 +60,11 @@ const ReportInProgress = () => {
       <ul className="flex flex-col gap-2.5">
         {report?.evaluatedItems?.map?.((item) => (
           <li key={item.id} className="flex gap-2 items-center text-gray-800">
-            <Loader2Icon className="animate-spin" />
+            {item?.status !== RubricItemEvaluationStatus.COMPLETED ? (
+              <Loader2Icon className="animate-spin text-gray-500" />
+            ) : (
+              <CheckCircle2Icon className="text-green-600" />
+            )}
             <span className="text-lg">{item.parameter}</span>
           </li>
         ))}

@@ -3,7 +3,7 @@ import { useApi } from '@/hooks/use-api';
 import { Agent, HttpMethod, PaginationResult } from '@/types';
 import { Avatar, AvatarImage } from '@/ui/avatar';
 import { Input } from '@/ui/input';
-import { SearchIcon } from 'lucide-react';
+import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { StartCall } from './call/start-call';
 
 export const VcAgentList = () => {
@@ -47,26 +47,48 @@ export const VcAiAgentListItem = ({
   ...props
 }: VcAiAgentListItemProps) => {
   return (
-    <li
-      className="p-2.5 hover:bg-gray-50 rounded-md cursor-pointer overflow-hidden"
-      {...props}
-    >
+    <li className="  rounded-md cursor-pointer overflow-hidden" {...props}>
       <StartCall agentId={agent.id as string}>
-        <div className="flex items-center gap-4">
-          <Avatar className="size-16">
-            <AvatarImage
-              src={agent?.profile.displayImage || ''}
-              className="bg-cover bg-center"
-            />
-          </Avatar>
-          <div className="">
-            <p className="text-base font-medium">{agent.name}</p>
-            <p className="text-gray-500 text-sm truncate line-clamp-1">
-              {agent?.profile?.title}
-            </p>
-          </div>
-        </div>
+        <VcAiAgent agent={agent} />
       </StartCall>
     </li>
+  );
+};
+
+const VcAiAgent = ({
+  agent,
+  loading,
+  onClick,
+}: {
+  agent?: Agent;
+  loading?: boolean;
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}) => {
+  return (
+    <div
+      onClick={onClick}
+      className={`flex items-center gap-4  p-2.5 rounded-md ${
+        loading ? 'bg-gray-100' : 'hover:bg-gray-50 '
+      }`}
+    >
+      <Avatar className="size-16">
+        <AvatarImage
+          src={agent?.profile.displayImage || ''}
+          className="bg-cover bg-center"
+        />
+      </Avatar>
+      <div className="">
+        <p className="text-base font-medium">{agent?.name}</p>
+        <p className="text-gray-500 text-sm truncate line-clamp-1">
+          {agent?.profile?.title}
+        </p>
+        {loading ? (
+          <p className="text-xs text-gray-500 flex gap-1 items-center">
+            <LoaderCircleIcon size={14} className="animate-spin" /> Stating
+            call...
+          </p>
+        ) : null}
+      </div>
+    </div>
   );
 };

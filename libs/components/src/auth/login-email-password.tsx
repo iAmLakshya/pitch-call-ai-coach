@@ -11,6 +11,7 @@ import {
 } from '@/ui/form';
 import { Input } from '@/ui/input';
 import { PasswordInput } from '@/ui/password-input';
+import { getFirebaseAuthErrorMessage } from '@/utils';
 import { getFirebaseClientAuth } from '@/utils/firebase/client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -18,7 +19,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { z } from 'zod';
+import { unknown, z } from 'zod';
 
 const LoginSchema = z.object({
   email: z.string().email({
@@ -46,7 +47,6 @@ export const LoginWithEmailPassword = () => {
     },
   });
   const onSubmit = async (values: LoginFormData) => {
-    console.log(values);
     try {
       setLoading(true);
       await signInWithEmailAndPassword(auth(), values.email, values.password);
@@ -56,7 +56,12 @@ export const LoginWithEmailPassword = () => {
       await createSession?.(() => toast.dismiss(loaderNotification));
     } catch (err) {
       console.error(err);
-      toast.error('Login Failed, please try again.');
+      toast.error(
+        getFirebaseAuthErrorMessage(
+          (err as any)?.code,
+          'Login Failed, please try again.'
+        )
+      );
       setLoading(false);
     }
   };
