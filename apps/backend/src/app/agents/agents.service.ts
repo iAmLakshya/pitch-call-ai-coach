@@ -40,7 +40,7 @@ export class AgentsService {
     page,
   }: PaginationRequest): Promise<PaginationResult<Agent>> {
     return await this.agentsRepository.paginate(
-      {},
+      { status: AgentStatus.ACTIVE },
       { limit, page, select: ['-provider'] }
     );
   }
