@@ -26,7 +26,7 @@ from pipecat.services.gemini_multimodal_live.gemini import \
 from pipecat.transports.services.daily import DailyParams, DailyTransport
 from pipecatcloud.agent import DailySessionArguments
 from pipecat.transcriptions.language import Language
-from pipecat.audio.filters.krisp_filter import KrispFilter
+# from pipecat.audio.filters.krisp_filter import KrispFilter
 
 load_dotenv(override=True)
 
@@ -128,7 +128,7 @@ async def main(room_url: str, token: str, body: dict):
         token,
         "Voice AI Bot",
         DailyParams(
-            audio_in_filter=KrispFilter(), 
+            # audio_in_filter=KrispFilter(), 
           audio_in_sample_rate=16000,
           audio_out_sample_rate=24000,
             audio_out_enabled=True,
@@ -184,7 +184,7 @@ async def main(room_url: str, token: str, body: dict):
 
     task = PipelineTask(
         pipeline,
-        idle_timeout_secs=30,
+        idle_timeout_secs=180,
         cancel_on_idle_timeout=False,
         params=PipelineParams(
             allow_interruptions=True,
