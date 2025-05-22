@@ -1,0 +1,7 @@
+agent_name = "agent-v2"
+image = "europe-west4-docker.pkg.dev/pitchtovc/pipecat-agents/agent_v2:latest"
+secret_set = "production"
+image_credentials = "gar-access"
+
+[scaling]
+	min_instances = 0
