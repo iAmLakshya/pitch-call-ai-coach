@@ -166,11 +166,12 @@ async def main(room_url: str, token: str, body: dict):
       text_filter=MarkdownTextFilter()
     )
 
-    llm = GoogleLLMService(api_key=os.getenv("GOOGLE_API_KEY"),
-                           params=GoogleLLMService.InputParams(
-                             temperature=0.9
-                           )
-                           )
+    llm = GoogleLLMService(
+        api_key=os.getenv("GOOGLE_API_KEY"),
+        params=GoogleLLMService.InputParams(
+                temperature=1
+            )
+        )
 
     messages = [
         {
