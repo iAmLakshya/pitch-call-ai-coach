@@ -9,20 +9,20 @@ const MyCallsPage = () => {
   return (
     <PageWrapper containerClassName=" rounded-none md:rounded-md md:bg-white pt-0 lg:pt-0">
       <div className="-m-4 mt-0 lg:-m-10 lg:mt-0 ">
-        <Tabs defaultValue={'new_call'} className="items-center gap-0">
+        <Tabs defaultValue={'call_history'} className="items-center gap-0">
           <div className="w-full flex justify-center gap-4 lg:justify-start bg-primary md:p-4 lg:px-10 lg:pt-10 md:rounded-t-md ">
             <TabsList className="mb-4 w-full max-w-xs bg-transparent">
-              <TabsTrigger
-                value="new_call"
-                className="rounded-full  h-8 text-white data-[state=active]:text-black"
-              >
-                New Call
-              </TabsTrigger>
               <TabsTrigger
                 value="call_history"
                 className="rounded-full  h-8 text-white data-[state=active]:text-black"
               >
                 History
+              </TabsTrigger>
+              <TabsTrigger
+                value="new_call"
+                className="rounded-full  h-8 text-white data-[state=active]:text-black"
+              >
+                New Call
               </TabsTrigger>
             </TabsList>
           </div>

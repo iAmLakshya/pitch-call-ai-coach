@@ -159,9 +159,9 @@ async def main(room_url: str, token: str, body: dict):
        credentials=gcp_cred,
         voice_id=voiceId,
         params=GoogleTTSService.InputParams(
-          language=Language.EN,
-          gender="male",
-          google_style="firm"
+          language=Language.EN_US,
+        #   gender="male",
+        #   google_style="firm"
         ),
       text_filter=MarkdownTextFilter()
     )
@@ -169,7 +169,7 @@ async def main(room_url: str, token: str, body: dict):
     llm = GoogleLLMService(
         api_key=os.getenv("GOOGLE_API_KEY"),
         params=GoogleLLMService.InputParams(
-                temperature=1
+                temperature=0.9
             )
         )
 

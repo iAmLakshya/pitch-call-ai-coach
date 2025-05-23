@@ -46,7 +46,7 @@ Your response MUST be formatted EXACTLY as follows:
   "score": X
 }
 ```
-Where X is an integer between 1 and the maxScore specified for the parameter.
+Where X is an integer between 0 and the maxScore specified for the parameter.
 
 ## CRITICAL COMPLIANCE REQUIREMENTS
 
