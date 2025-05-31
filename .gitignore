@@ -49,3 +49,5 @@ out
 
 service-account.*
 *.service-account.*
+firebase-debug.log
+firebase-debug.*.log
