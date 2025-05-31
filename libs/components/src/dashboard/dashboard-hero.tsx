@@ -1,6 +1,6 @@
 import { ContainerWithGradientMeshBg } from '@/ui/gradient-mesh';
 import { KpiItem } from '@/ui/kpi';
-import { UpgradeToPremiumBanner } from '../promotional/upgrade-banner';
+// import { UpgradeToPremiumBanner } from '../promotional/upgrade-banner';
 import { UserGreeting } from '../user-greeting';
 
 export const DashboardHeroSection = () => {
@@ -12,7 +12,7 @@ export const DashboardHeroSection = () => {
       >
         <div className="flex flex-col gap-4">
           <UserGreeting />
-          <UpgradeToPremiumBanner />
+          {/* <UpgradeToPremiumBanner /> */}
         </div>
         <div>
           <span className="font-semibold text-base mb-4 block ">
