@@ -291,7 +291,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <MenuIcon />
+      <MenuIcon size={35} />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );

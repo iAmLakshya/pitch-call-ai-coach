@@ -7,6 +7,8 @@ import { UsersModule } from '../users/users.module';
 import { MeCallsController } from './controllers/me-calls.controller';
 import { MeReportsController } from './controllers/me-reports.controller';
 import { MeController } from './controllers/me.controller';
+import { AnalyticsModule } from '../analytics/analytics.module';
+import { MeAnalyticsController } from './controllers/me-analytics.controller';
 
 @Module({
   imports: [
@@ -15,7 +17,13 @@ import { MeController } from './controllers/me.controller';
     AgentsModule,
     ReportsModule,
     TranscriptionsModule,
+    AnalyticsModule,
   ],
-  controllers: [MeCallsController, MeController, MeReportsController],
+  controllers: [
+    MeCallsController,
+    MeController,
+    MeReportsController,
+    MeAnalyticsController,
+  ],
 })
 export class MeModule {}

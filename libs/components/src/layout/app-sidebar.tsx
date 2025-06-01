@@ -15,6 +15,8 @@ import {
 } from '@/ui/sidebar';
 import { NavMain } from './nav-main';
 import { NavUser } from './nav-user';
+import Image from 'next/image';
+import { APP_LOGO_LIGHT_BACKGROUND } from '@/constants';
 
 // This is sample data.
 const data = {
@@ -50,9 +52,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               }
             >
               {open || isMobile ? (
-                <span>
-                  <strong>Pitchto.</strong>VC
-                </span>
+                <Image
+                  alt="logo"
+                  src={APP_LOGO_LIGHT_BACKGROUND}
+                  width={120}
+                  height={64}
+                />
               ) : (
                 <strong>P</strong>
               )}

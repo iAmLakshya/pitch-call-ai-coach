@@ -2,6 +2,7 @@ import { ContainerWithGradientMeshBg } from '@/ui/gradient-mesh';
 import { KpiItem } from '@/ui/kpi';
 // import { UpgradeToPremiumBanner } from '../promotional/upgrade-banner';
 import { UserGreeting } from '../user-greeting';
+import { DashboardWeeklyKPI } from './weekly-kpi';
 
 export const DashboardHeroSection = () => {
   return (
@@ -18,11 +19,7 @@ export const DashboardHeroSection = () => {
           <span className="font-semibold text-base mb-4 block ">
             Your growth this week:
           </span>
-          <div className="flex gap-4">
-            <KpiItem label="Points" value={'+9'} className="flex-1" />
-            <KpiItem label="Calls" value={'5'} className="flex-1" />
-            <KpiItem label="Insights" value={'11'} className="flex-1" />
-          </div>
+          <DashboardWeeklyKPI />
         </div>
       </ContainerWithGradientMeshBg>
     </div>
