@@ -1,4 +1,7 @@
-import { APP_LOGO_LIGHT_BACKGROUND } from '@/constants';
+import {
+  APP_LOGO_DARK_BACKGROUND,
+  APP_LOGO_LIGHT_BACKGROUND,
+} from '@/constants';
 import { SidebarTrigger } from '@/ui/sidebar';
 import { cn } from '@/utils';
 import { cva } from 'class-variance-authority';
@@ -49,11 +52,18 @@ export const AppHeader = ({ variant, className }: AppHeaderProps) => {
       </div>
       <Image
         alt="logo"
-        src={APP_LOGO_LIGHT_BACKGROUND}
+        src={
+          ['clear', 'clearAndSolid'].includes(variant as any)
+            ? APP_LOGO_LIGHT_BACKGROUND
+            : APP_LOGO_DARK_BACKGROUND
+        }
         width={120}
         height={64}
         className="md:hidden "
       />
+      {['clear', 'clearAndSolid'].includes(variant as any) ? null : (
+        <div className="px-6"></div>
+      )}
     </header>
   );
 };
