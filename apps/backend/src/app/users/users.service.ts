@@ -23,6 +23,12 @@ export class UsersService {
     return user;
   }
 
+  public async getUserByEmail(email: string): Promise<User> {
+    const user = await this.usersRepository.findOne({ email });
+    if (!user) throw new NotFoundException('User not found');
+    return user;
+  }
+
   public async createUser(createUserDto: CreateUserDto): Promise<User> {
     const newUser = await this.usersRepository.create({
       ...createUserDto,

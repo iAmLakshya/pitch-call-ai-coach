@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { SESSION_COOKIE_KEY } from '@/constants';
 import { getFirebaseServerAuth } from '@/utils/firebase/server';
-import Constants from '@/constants';
+import { cookies } from 'next/headers';
+import { NextRequest, NextResponse } from 'next/server';
 
 const SESSION_TIMEOUT = 60 * 5;
 const EXPIRATION_IN = 60 * 60 * 24 * 5 * 1000; // 5 days
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     );
 
     // Set the cookie
-    (await cookies()).set(Constants.auth.SESSION_COOKIE, sessionCookie, {
+    (await cookies()).set(SESSION_COOKIE_KEY, sessionCookie, {
       maxAge: EXPIRATION_IN,
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -44,6 +44,6 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE() {
-  (await cookies()).delete(Constants.auth.SESSION_COOKIE);
+  (await cookies()).delete(SESSION_COOKIE_KEY);
   return NextResponse.json({ success: true });
 }

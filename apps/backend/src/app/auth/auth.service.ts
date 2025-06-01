@@ -1,9 +1,12 @@
 import {
   IdentifierValidationResponse,
   IdentifierValidationStatus,
-  SuccessfulRegistrationResponse,
+  SuccessfulAuthenticationResponse,
+  VerificationPurpose,
+  VerificationRequestStatus,
 } from '@/types';
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -11,8 +14,10 @@ import {
 } from '@nestjs/common';
 import { FirebaseAuthProvider } from '../core/external/firebase/firebase-auth.provider';
 import { UsersService } from '../users/users.service';
+import { VerificationRequestsService } from '../verificationRequests/verification-requests.service';
 import {
   IdentifierValidationDto,
+  UserPasswordResetRequestDto,
   UserRegistrationRequestDto,
 } from './auth.dto';
 
@@ -20,7 +25,8 @@ import {
 export class AuthService {
   constructor(
     private readonly authProvider: FirebaseAuthProvider,
-    private readonly usersService: UsersService
+    private readonly usersService: UsersService,
+    private readonly verificationRequestsService: VerificationRequestsService
   ) {}
 
   async validateToken(token: string): Promise<any> {
@@ -42,7 +48,7 @@ export class AuthService {
 
   async registerUser(
     userRegistrationRequest: UserRegistrationRequestDto
-  ): Promise<SuccessfulRegistrationResponse> {
+  ): Promise<SuccessfulAuthenticationResponse> {
     // TODO: Validate google recapcha token
 
     // Create new user
@@ -157,4 +163,50 @@ export class AuthService {
       timestamp: Date.now(),
     };
   };
+
+  public async resetUserPasswordByVerificationRequest(
+    data: UserPasswordResetRequestDto
+  ): Promise<SuccessfulAuthenticationResponse> {
+    const verificationRequest =
+      await this.verificationRequestsService.getVerificationRequestById(
+        data.verificationRequestId
+      );
+    if (verificationRequest.status === VerificationRequestStatus.CONSUMED) {
+      throw new NotFoundException(
+        'Invalid request, password reset request already processed. try again.'
+      );
+    }
+    if (verificationRequest.status !== VerificationRequestStatus.VERIFIED) {
+      throw new BadRequestException('Verification request is not verified');
+    }
+    if (verificationRequest.purpose !== VerificationPurpose.RESET_PASSWORD) {
+      throw new BadRequestException(
+        'Verification request is not for password reset'
+      );
+    }
+    if (
+      Date.now() - verificationRequest.verifiedAt.getTime() >=
+      1000 * 60 * 5
+    ) {
+      throw new BadRequestException(
+        'Password reset request has expired, try again.'
+      );
+    }
+
+    const user = await this.usersService.getUserByEmail(
+      verificationRequest.identifier
+    );
+
+    await this.authProvider.updateUser(user.id, {
+      password: data.password,
+    });
+    await this.verificationRequestsService.markVerificationRequestConsumed(
+      verificationRequest.id
+    );
+
+    return {
+      user,
+      customToken: await this.authProvider.generateCustomToken(user.id),
+    };
+  }
 }

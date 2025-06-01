@@ -1,6 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import {
   IdentifierValidationDto,
+  UserPasswordResetRequestDto,
   UserRegistrationRequestDto,
 } from './auth.dto';
 import { AuthService } from './auth.service';
@@ -24,5 +25,15 @@ export class AuthController {
     @Body() identifierValidationRequest: IdentifierValidationDto
   ) {
     return this.authService.validateUserIdentifier(identifierValidationRequest);
+  }
+
+  @Post('/reset-password')
+  @Public()
+  public async resetPassword(
+    @Body() resetPasswordRequest: UserPasswordResetRequestDto
+  ) {
+    return this.authService.resetUserPasswordByVerificationRequest(
+      resetPasswordRequest
+    );
   }
 }

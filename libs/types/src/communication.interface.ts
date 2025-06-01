@@ -23,6 +23,7 @@ export interface SendEmailOptions {
     content: Buffer | string;
     contentType?: string;
   }>;
+  headers?: Record<string, string>;
 }
 
 export interface IEmailTransporter {

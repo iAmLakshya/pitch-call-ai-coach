@@ -1,12 +1,12 @@
-import { Body, Controller, Param, Post } from '@nestjs/common';
-import { VerificationRequestsService } from './verification-requests.service';
-import { Public } from '../auth/decorators/public.decorator';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User } from '@/types';
+import { Body, Controller, Param, Post } from '@nestjs/common';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { Public } from '../auth/decorators/public.decorator';
 import {
   AttemptVerificationDto,
   CreateVerificationRequestDto,
 } from './verification-requests.dto';
+import { VerificationRequestsService } from './verification-requests.service';
 
 @Controller('/verification-requests')
 export class VerificationRequestsController {
@@ -41,19 +41,19 @@ export class VerificationRequestsController {
   }
 
   // Attempt is invoked by service that required verification
-  //   @Post('/:verificationId/attempt')
-  //   @Public()
-  //   public async attemptVerification(
-  //     @CurrentUser() user: UserEntity,
-  //     @Param('verificationId') verificationId: string,
-  //     @Body() attemptVerificationBody: AttemptVerificationDto
-  //   ) {
-  //     return this.verificationRequestsService.attemptVerification(
-  //       verificationId,
-  //       {
-  //         ...attemptVerificationBody,
-  //         userId: user?.id,
-  //       }
-  //     );
-  //   }
+  @Post('/:verificationId/attempt')
+  @Public()
+  public async attemptVerification(
+    @CurrentUser() user: User,
+    @Param('verificationId') verificationId: string,
+    @Body() attemptVerificationBody: AttemptVerificationDto
+  ) {
+    return this.verificationRequestsService.attemptVerification(
+      verificationId,
+      {
+        ...attemptVerificationBody,
+        userId: user?.id,
+      }
+    );
+  }
 }

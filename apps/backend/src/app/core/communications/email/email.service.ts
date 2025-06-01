@@ -1,11 +1,11 @@
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
-import { EMAIL_TOKEN } from './email.token';
 import {
   EmailConfig,
   IEmailTransporter,
   ITransporterFactory,
   SendEmailOptions,
 } from '@/types';
+import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { EMAIL_TOKEN } from './email.token';
 
 @Injectable()
 export class EmailService implements OnModuleInit {
@@ -50,6 +50,7 @@ export class EmailService implements OnModuleInit {
         text: text,
         html: html,
         attachments: options.attachments,
+        headers: options.headers,
       };
 
       await this.transporter.sendMail(mailOptions);

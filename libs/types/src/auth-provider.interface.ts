@@ -7,6 +7,7 @@ export interface IAuthProvider {
     email?: string;
     password?: string;
   }): Promise<any>;
+  updateUser(uid: string, userDetails: any): Promise<any>;
   findUserByEmail(email: string): Promise<any>;
   findUserById(uid: string): Promise<any>;
   setUserClaims(uid: string, claims: any): Promise<void>;

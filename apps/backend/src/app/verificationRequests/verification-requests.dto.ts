@@ -1,8 +1,13 @@
-import { IdentifierType, VerificationPurpose } from '@/types';
+import {
+  IdentifierType,
+  VerificationAttempt,
+  VerificationPurpose,
+  VerificationRequest,
+} from '@/types';
 import { IsEnum, IsNotEmpty, IsString } from '@nestjs/class-validator';
 
-export class CreateVerificationRequestDto {
-  @IsEnum(IdentifierType)
+export class CreateVerificationRequestDto implements VerificationRequest {
+  @IsEnum(VerificationPurpose)
   purpose: VerificationPurpose;
   @IsString()
   @IsNotEmpty()
@@ -13,7 +18,7 @@ export class CreateVerificationRequestDto {
   userId?: string; // Injected by controller
 }
 
-export class AttemptVerificationDto {
+export class AttemptVerificationDto implements VerificationAttempt {
   @IsString()
   verificationCode: string;
 

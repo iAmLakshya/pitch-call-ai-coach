@@ -14,7 +14,7 @@ const LogoutPage = () => {
     try {
       await fetch('/api/v1/session', { method: 'DELETE' });
       await signOut();
-      router.push('/');
+      router.push('/?skipIntro=1');
     } catch (err) {
       console.error('Error destroying session', err);
       toast.error('Something went wrong');

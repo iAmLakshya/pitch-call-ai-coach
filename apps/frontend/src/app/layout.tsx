@@ -10,8 +10,9 @@ const font = Noto_Sans({
   fallback: ['system-ui', 'sans-serif'],
 });
 export const metadata = {
-  title: 'PitchtoVC',
-  description: 'Lorem ipsum',
+  title: 'Pitchto.VC',
+  description:
+    'Pitch smarter with AI-powered investors. Join Pitchto.vc and get instant, insightful feedback on your pitch.',
 };
 
 export default function RootLayout({

@@ -1,6 +1,7 @@
 import {
   IdentifierType,
   IdentifierValidationRequest,
+  UserPasswordResetRequest,
   UserRegistrationRequest,
 } from '@/types';
 import { Type } from '@nestjs/class-transformer';
@@ -31,4 +32,12 @@ export class IdentifierValidationDto implements IdentifierValidationRequest {
 
   @IsEnum(IdentifierType)
   type: IdentifierType;
+}
+
+export class UserPasswordResetRequestDto implements UserPasswordResetRequest {
+  @IsString()
+  verificationRequestId: string;
+  @IsString()
+  @MinLength(8)
+  password: string;
 }

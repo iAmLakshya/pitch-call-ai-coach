@@ -131,7 +131,7 @@ export abstract class BaseRepository<T> {
     return this.toObject(doc);
   }
 
-  public async create(data: T): Promise<T> {
+  public async create(data: Omit<Omit<T, 'id'>, '_id'>): Promise<T> {
     try {
       const doc = await this.model.create(data);
       return this.toObject(doc);

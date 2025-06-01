@@ -25,9 +25,14 @@ export interface UserRegistrationRequest {
   name: UserName;
   password: string;
 }
-export interface SuccessfulRegistrationResponse {
+export interface SuccessfulAuthenticationResponse {
   user: User;
 
   // Token to allow client to request a JWT
   customToken: string;
+}
+
+export interface UserPasswordResetRequest {
+  verificationRequestId: string;
+  password: string;
 }

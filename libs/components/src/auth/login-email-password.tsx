@@ -15,11 +15,11 @@ import { getFirebaseAuthErrorMessage } from '@/utils';
 import { getFirebaseClientAuth } from '@/utils/firebase/client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { unknown, z } from 'zod';
+import { z } from 'zod';
 
 const LoginSchema = z.object({
   email: z.string().email({
@@ -34,9 +34,11 @@ const LoginSchema = z.object({
 type LoginFormData = z.infer<typeof LoginSchema>;
 
 export const LoginWithEmailPassword = () => {
-  const { isSubmitting, setActiveView, createSession, state } =
+  const { isSubmitting, setActiveView, createSession, state, setState } =
     useAuthFormContext();
   const auth = useCallback(() => getFirebaseClientAuth(), []);
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [loading, setLoading] = useState(false);
   const form = useForm({
@@ -73,6 +75,14 @@ export const LoginWithEmailPassword = () => {
       });
     }
   }, [state?.email, form]);
+
+  const onClickPasswordReset = () => {
+    const params = new URLSearchParams(searchParams);
+    params.set('email', form.getValues('email') || '');
+    const url = `/forget-password?${params.toString()}`;
+    router.push(url, { scroll: false });
+    // Set email in url and redirect to password reset page
+  };
   return (
     <Form {...form}>
       <form className="grid gap-5" onSubmit={form.handleSubmit(onSubmit)}>
@@ -103,12 +113,12 @@ export const LoginWithEmailPassword = () => {
             <FormItem className="grid gap-2">
               <div className="flex items-center">
                 <FormLabel htmlFor="password">Password</FormLabel>
-                <Link
-                  href="#forgot-password"
-                  className="ml-auto inline-block text-sm underline underline-offset-4 hover:no-underline"
+                <span
+                  onClick={onClickPasswordReset}
+                  className="ml-auto inline-block text-sm underline underline-offset-4 hover:no-underline cursor-pointer"
                 >
                   Forgot your password?
-                </Link>
+                </span>
               </div>
               <FormControl>
                 <PasswordInput

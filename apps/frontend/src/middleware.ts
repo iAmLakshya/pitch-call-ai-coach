@@ -1,12 +1,12 @@
 'use server';
+import { SESSION_COOKIE_KEY } from '@/constants';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
-import Constants from '@/constants';
 // import { verifyAuth } from '@app/auth';
 
 const verifyAuthCookie = async () => {
   try {
-    const sessionCookie = (await cookies()).get(Constants.auth.SESSION_COOKIE);
+    const sessionCookie = (await cookies()).get(SESSION_COOKIE_KEY);
     if (!sessionCookie?.value) return false;
 
     // TODO: Verify session cookie without firebase admin sdk

@@ -1,5 +1,5 @@
 import { useAuthFormContext } from '@/contexts/auth-form.context';
-import { AuthFormView, SuccessfulRegistrationResponse } from '@/types';
+import { AuthFormView, SuccessfulAuthenticationResponse } from '@/types';
 import { Button } from '@/ui/button';
 import {
   Form,
@@ -30,10 +30,15 @@ const RegistrationSchema = z.object({
   lastName: z.string().min(1, {
     message: 'Last name is required.',
   }),
-  password: z.string().min(1, {
-    // Zod requires at least min(1) for non-empty check
-    message: 'Password is required.', // Or use min(8, ...) for length check
-  }),
+  password: z
+    .string()
+    .min(1, {
+      // Zod requires at least min(1) for non-empty check
+      message: 'Password is required.', // Or use min(8, ...) for length check
+    })
+    .min(8, {
+      message: 'Password must be at least 8 characters long.',
+    }),
 });
 
 type RegistrationFormData = z.infer<typeof RegistrationSchema>;
@@ -57,7 +62,7 @@ export const UserRegistrationForm = () => {
   const onSubmit = async (values: RegistrationFormData) => {
     try {
       setLoading(true);
-      const res = await apiClient.post<any, SuccessfulRegistrationResponse>(
+      const res = await apiClient.post<any, SuccessfulAuthenticationResponse>(
         `/auth/register`,
         {
           name: {

@@ -4,7 +4,6 @@ import { AuthFormView, IAuthFormContext } from '@/types';
 import { getFirebaseClientAuth } from '@/utils/firebase/client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createContext, useCallback, useContext, useState } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 const AuthFormContext = createContext<IAuthFormContext>({
   activeView: AuthFormView.LOGIN,
@@ -13,17 +12,18 @@ const AuthFormContext = createContext<IAuthFormContext>({
 
 interface AuthFormProviderProps {
   children: React.ReactNode;
+  defaultView?: AuthFormView;
 }
-export const AuthFormProvider = ({ children }: AuthFormProviderProps) => {
+export const AuthFormProvider = ({
+  children,
+  defaultView = AuthFormView.LOGIN,
+}: AuthFormProviderProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const auth = useCallback(() => getFirebaseClientAuth(), []);
-  const [userCred, authLoading, error] = useAuthState(auth());
   const [state, setState] = useState<any>({});
 
-  const [activeView, setActiveView] = useState<AuthFormView>(
-    AuthFormView.LOGIN
-  );
+  const [activeView, setActiveView] = useState<AuthFormView>(defaultView);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const createSession = async (cb?: () => any) => {
@@ -34,9 +34,9 @@ export const AuthFormProvider = ({ children }: AuthFormProviderProps) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken: await currentUser?.getIdToken() }),
       });
-      await cb?.();
       const next = searchParams.get('next') || '/dashboard';
       router.replace(next);
+      await cb?.();
     } catch (err) {
       console.error(err);
       throw new Error('Failed to create session, please try again.');

@@ -23,6 +23,12 @@ export class FirebaseAuthProvider implements IAuthProvider {
     }
   }
 
+  async updateUser(
+    uid: string,
+    userDetails: { password?: string }
+  ): Promise<any> {
+    await this.firebaseService.getAuth().updateUser(uid, userDetails);
+  }
   async createUser({
     id,
     email,

@@ -1,16 +1,17 @@
 import { Module } from '@nestjs/common';
-import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
 import { APP_GUARD } from '@nestjs/core';
-import { JwtGuard } from './guards/jwt.guard';
-import { RolesGuard } from './guards/roles.guard';
-import { PermissionsGuard } from './guards/permissions.guard';
 import { FirebaseModule } from '../core/external/firebase/firebase.module';
 import { UsersModule } from '../users/users.module';
+import { VerificationRequestsModule } from '../verificationRequests/verification-requests.module';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
 import { ApiKeyGuard } from './guards/api-key.guard';
+import { JwtGuard } from './guards/jwt.guard';
+import { PermissionsGuard } from './guards/permissions.guard';
+import { RolesGuard } from './guards/roles.guard';
 
 @Module({
-  imports: [FirebaseModule.register(), UsersModule],
+  imports: [FirebaseModule.register(), UsersModule, VerificationRequestsModule],
   controllers: [AuthController],
   providers: [
     AuthService,

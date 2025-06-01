@@ -37,6 +37,9 @@ export class VerificationRequest
   @Prop({ type: Date })
   verifiedAt?: Date;
 
+  @Prop({ type: Date })
+  consumedAt?: Date;
+
   @Prop({ default: -1 }) // increments  to 0 when code is sent for the first time
   totalResends: number;
 
