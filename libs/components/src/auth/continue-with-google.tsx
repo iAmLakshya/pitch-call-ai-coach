@@ -82,7 +82,9 @@ export const ContinueWithGoogle = () => {
     // TODO: Implement Google OAuth flow
     await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log('Google Login attempt finished.');
-    toast.warning('Google login not implemented!');
+    toast.warning(
+      'Login with google temporarily unavailable, please use login with password or try again after some time!'
+    );
     setIsGoogleLoading(false);
     setIsSubmitting?.(false);
   };
