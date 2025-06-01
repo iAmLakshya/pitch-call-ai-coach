@@ -147,6 +147,7 @@ export const LoginWithEmailOrPhoneNumber = () => {
             form={form}
             typeFieldName={'inputType'}
             inputFieldName="emailOrPhoneNumber"
+            disableToggle={true} // Temporary block on phone number input
           />
           {/* Submit Button */}
           <Button

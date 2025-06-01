@@ -28,6 +28,7 @@ interface EmailPhoneInputProps<
   typeFieldName: TTypeFieldName;
   initialType?: IdentifierType;
   defaultCountry?: React.ComponentProps<typeof PhoneInput>['defaultCountry'];
+  disableToggle?: boolean;
 }
 
 export function EmailPhoneInput<
@@ -39,6 +40,7 @@ export function EmailPhoneInput<
   inputFieldName,
   typeFieldName,
   initialType = IdentifierType.EMAIL,
+  disableToggle = false,
   defaultCountry = 'GB', // Default country can be set here or passed as prop
 }: EmailPhoneInputProps<TFormValues, TInputFieldName, TTypeFieldName>) {
   const [inputType, setInputType] = useState<IdentifierType>(initialType);
@@ -94,21 +96,23 @@ export function EmailPhoneInput<
                 ? 'Email address'
                 : 'Phone number'}
             </FormLabel>
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto p-0 text-sm text-muted-foreground hover:text-accent-foreground cursor-pointer"
-              onClick={toggleInputType}
-              aria-label={
-                inputType === IdentifierType.EMAIL
-                  ? 'Switch to phone number input'
-                  : 'Switch to email address input'
-              }
-            >
-              {inputType === IdentifierType.EMAIL
-                ? 'Use phone number'
-                : 'Use email address'}
-            </Button>
+            {!disableToggle ? (
+              <Button
+                type="button"
+                variant="link"
+                className="h-auto p-0 text-sm text-muted-foreground hover:text-accent-foreground cursor-pointer"
+                onClick={toggleInputType}
+                aria-label={
+                  inputType === IdentifierType.EMAIL
+                    ? 'Switch to phone number input'
+                    : 'Switch to email address input'
+                }
+              >
+                {inputType === IdentifierType.EMAIL
+                  ? 'Use phone number'
+                  : 'Use email address'}
+              </Button>
+            ) : null}
           </div>
           <FormControl>
             {/* Conditionally render Input or PhoneInput */}
