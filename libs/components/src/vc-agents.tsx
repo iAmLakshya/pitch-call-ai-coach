@@ -17,13 +17,13 @@ export const VcAgentList = () => {
   return (
     <div className="grid gap-4">
       <p className="font-semibold ">Ready for more? Choose your next VC.</p>
-      <div className="flex p-3 h-12 items-center bg-gray-200 rounded-md ">
+      {/* <div className="flex p-3 h-12 items-center bg-gray-200 rounded-md ">
         <SearchIcon className="text-gray-500" />
         <Input
           placeholder="search"
           className="shadow-none border-0 focus-visible:ring-0"
         />
-      </div>
+      </div> */}
       <div>
         <p className="text-sm font-medium">
           {response?.pagination?.total || 0} VC AI Available
