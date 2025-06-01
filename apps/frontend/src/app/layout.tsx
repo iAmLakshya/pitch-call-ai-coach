@@ -3,6 +3,7 @@ import { GlobalStyles } from '@/ui/global-styles';
 import { Toaster } from '@/ui/sonner';
 import { Noto_Sans } from 'next/font/google';
 import Head from 'next/head';
+import NextTopLoader from 'nextjs-toploader';
 
 const font = Noto_Sans({
   subsets: ['latin'],
@@ -38,6 +39,7 @@ export default function RootLayout({
         </Head>
         <GlobalStyles />
         <body className={`scroll-smooth ${font.className}`}>
+          <NextTopLoader />
           <Toaster closeButton richColors />
           {children}
         </body>
