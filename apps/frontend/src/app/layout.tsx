@@ -2,6 +2,7 @@ import { AuthProvider } from '@/contexts/auth.context';
 import { GlobalStyles } from '@/ui/global-styles';
 import { Toaster } from '@/ui/sonner';
 import { Noto_Sans } from 'next/font/google';
+import Head from 'next/head';
 
 const font = Noto_Sans({
   subsets: ['latin'],
@@ -21,6 +22,19 @@ export default function RootLayout({
   return (
     <AuthProvider>
       <html lang="en">
+        <Head>
+          <meta
+            property="og:title"
+            content="Submit Your Pitch – Get Smart, Actionable Feedback in Minutes"
+          />
+          <meta property="og:site_name" content="Pitchto.VC" />
+          <meta property="og:url" content="https://pitchto.vc" />
+          <meta
+            property="og:description"
+            content="Pitch smarter with AI-powered investors. Join Pitchto.vc and get instant, insightful feedback on your pitch."
+          />
+          <meta property="og:image" content="/assets/og_thumbnail.jpg" />
+        </Head>
         <GlobalStyles />
         <body className={`scroll-smooth ${font.className}`}>
           <Toaster closeButton richColors />
