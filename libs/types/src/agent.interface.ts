@@ -34,3 +34,5 @@ export interface Agent extends BaseEntity {
 
   status: AgentStatus;
 }
+
+export type UserAgentDetails = Omit<Agent, 'provider'>;

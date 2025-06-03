@@ -5,6 +5,8 @@ import { Avatar, AvatarImage } from '@/ui/avatar';
 import { Input } from '@/ui/input';
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react';
 import { StartCall } from './call/start-call';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 export const VcAgentList = () => {
   const { data: response, loading } = useApi<any, PaginationResult<Agent>>(
@@ -48,9 +50,11 @@ export const VcAiAgentListItem = ({
 }: VcAiAgentListItemProps) => {
   return (
     <li className="  rounded-md cursor-pointer overflow-hidden" {...props}>
-      <StartCall agentId={agent.id as string}>
+      <Link href={`/agents/${agent.id}`}>
+        {/* <StartCall agentId={agent.id as string}> */}
         <VcAiAgent agent={agent} />
-      </StartCall>
+        {/* </StartCall> */}
+      </Link>
     </li>
   );
 };

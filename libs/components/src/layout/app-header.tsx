@@ -57,7 +57,7 @@ export const AppHeader = ({ variant, className }: AppHeaderProps) => {
             ? APP_LOGO_LIGHT_BACKGROUND
             : APP_LOGO_DARK_BACKGROUND
         }
-        width={120}
+        width={100}
         height={64}
         className="md:hidden "
       />

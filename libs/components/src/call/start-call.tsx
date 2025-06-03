@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { cloneElement } from 'react';
 
 interface StartCallProps {
-  agentId: string;
+  agentId?: string;
   children: React.ReactElement<any>;
 }
 export const StartCall = ({ agentId, ...props }: StartCallProps) => {
@@ -16,7 +16,7 @@ export const StartCall = ({ agentId, ...props }: StartCallProps) => {
   );
 
   const onClick = async () => {
-    if (loading) return;
+    if (loading || !agentId) return;
     const call = await execute({ agentId });
     router.push(`/calls/${call.id}/session`);
   };

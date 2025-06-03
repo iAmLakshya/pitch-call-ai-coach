@@ -5,3 +5,4 @@ export * from './use-live-call-session';
 export * from './use-mobile';
 export * from './use-persistent-tab-state';
 export * from './use-report';
+export * from './use-agent';
