@@ -29,4 +29,12 @@ export class CallsRepository extends BaseRepository<CallModel> {
       },
     });
   }
+
+  public async deleteAllByBusinessProfileId(
+    businessProfileId: string
+  ): Promise<any> {
+    await this.model.deleteMany({
+      businessProfileId,
+    });
+  }
 }

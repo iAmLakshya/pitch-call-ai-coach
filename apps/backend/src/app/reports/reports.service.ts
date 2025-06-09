@@ -4,12 +4,13 @@ import {
   PaginationRequest,
   PaginationResult,
   Report,
-  ReportBusinessProfile,
+  ReportBusinessOverview,
   ReportStatus,
   ReportType,
   RubricItem,
   RubricItemEvaluated,
   RubricItemEvaluationStatus,
+  UserReportResponse,
 } from '@/types';
 import { mapToClosestAvailableInvestmentStage } from '@/utils';
 import {
@@ -27,6 +28,7 @@ import { RubricsService } from '../rubrics/rubrics.service';
 import { TranscriptionsService } from '../transcriptions/transcriptions.service';
 import { GenerateReportDto } from './reports.dto';
 import { ReportsRepository } from './reports.repository';
+import { BusinessProfilesService } from '../businessProfiles/business-profiles.service';
 @Injectable()
 export class ReportsService {
   constructor(
@@ -37,7 +39,7 @@ export class ReportsService {
     private readonly rubricsService: RubricsService,
     private readonly llmService: LLMService,
     private readonly configService: ConfigService,
-
+    private readonly businessProfileService: BusinessProfilesService,
     @Inject(forwardRef(() => TranscriptionsService))
     private readonly transcriptionsService: TranscriptionsService
   ) {}
@@ -58,9 +60,16 @@ export class ReportsService {
     const compiledTranscription =
       await this.transcriptionsService.generateCompiledTranscription(call.id);
 
-    const businessProfile = await this.extractBusinessProfileFromTranscription(
+    const businessOverview = await this.extractBusinessProfileFromTranscription(
       compiledTranscription
     );
+
+    let businessProfile;
+    if (call.businessProfileId) {
+      businessProfile = await this.businessProfileService.getBusinessProfile(
+        call.businessProfileId
+      );
+    }
 
     const report = await this.reportsRepository.create({
       score: 0,
@@ -73,8 +82,11 @@ export class ReportsService {
       userId: call.userId,
       evaluatedItems,
       type: ReportType.CALL, // TODO: add support for other types of reports
-      businessProfile: {
-        ...businessProfile,
+      businessProfileId: call.businessProfileId,
+      businessOverview: {
+        ...businessOverview,
+        investmentStage:
+          businessProfile?.investmentStage || businessOverview.investmentStage,
       },
     });
 
@@ -104,6 +116,10 @@ export class ReportsService {
 
   public async getReportById(id: string): Promise<Report> {
     return this.reportsRepository.findById(id);
+  }
+
+  public async deleteReport(id: string): Promise<Report> {
+    return this.reportsRepository.delete(id);
   }
 
   public async evaluateReportTask(
@@ -184,11 +200,13 @@ export class ReportsService {
         (item) => item.status === RubricItemEvaluationStatus.COMPLETED
       )
     ) {
+      const investmentStage = report.businessOverview.investmentStage;
+
       let totalWeightage = 0;
       let totalNormalizesScoreWeightageProduct = 0;
       for (const item of updatedReport.evaluatedItems) {
         const applicableInvestmentStage = mapToClosestAvailableInvestmentStage(
-          report.businessProfile.investmentStage,
+          investmentStage,
           evaluateReportTask.weightage.map((w) => w.investmentStage)
         );
         const applicableWeightage = evaluateReportTask.weightage.find(
@@ -229,7 +247,7 @@ export class ReportsService {
 
 ## DETAILED SCORING INSTRUCTIONS
 
-- Scores must be integers between 0 and the specified maxScore (typically 10) for the parameter.
+- Scores must be integers between 0 and the specified maxScore for the parameter.
 - The scoring reference provides detailed descriptions for each possible score level.
 - If the evidence falls between two score levels, select the lower score unless there is compelling evidence for the higher one.
 - A transcript that provides NO information about the parameter should receive the ZERO score (0).
@@ -296,21 +314,22 @@ ${rubricItem.notes.join('\n')}
 
   private extractBusinessProfileFromTranscription = async (
     transcription: string
-  ): Promise<ReportBusinessProfile> => {
+  ): Promise<ReportBusinessOverview> => {
     const systemPrompt = `Analyze the following pitch transcription between a user and an AI VC agent. Based on the conversation, extract the following information and return it as a JSON object:
 
-        1.  **name**: The name of the company.
-        2.  **description**: A concise description of what the company does, its product, or service.
-        3.  **sector**: The industry or market sector the company operates in.
-        4.  **ask**: The amount of funding the company is seeking.
-        5.  **investmentStage**: The current investment stage of the company. This must be one of the following exact values:
-            * 'pre_seed'
-            * 'seed'
-            * 'series_a'
-            * 'series_b'
-            * 'series_c'
-            * 'series_d'
-            * 'late_stage'
+        1.  **name**: Name of the company.
+        2.  **description**: A a narrative description of pitch, 3-4 sentences.
+        3.  **riskFlags**: List of all active risks if any.
+        4.  **sector**: The industry or market sector the company operates in.
+        5.  **ask**: The amount of funding the company is seeking.
+        6.  **investmentStage**: The current investment stage of the company. This must be one of the following exact values:
+            * '${BusinessInvestmentStage.PRE_SEED}'
+            * '${BusinessInvestmentStage.SEED}'
+            * '${BusinessInvestmentStage.SERIES_A}'
+            * '${BusinessInvestmentStage.SERIES_B}'
+            * '${BusinessInvestmentStage.SERIES_C}'
+            * '${BusinessInvestmentStage.SERIES_D}'
+            * '${BusinessInvestmentStage.LATE_STAGE}'
 
         The output should be a single JSON object conforming to the following structure:
 
@@ -320,6 +339,7 @@ ${rubricItem.notes.join('\n')}
           "description": "string",
           "sector": "string",
           "ask": "string",
+          "riskFlags": ["string","string"],
           "investmentStage": "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "late_stage"
         }
         \`\`\`
@@ -335,6 +355,7 @@ ${rubricItem.notes.join('\n')}
       description: z.string(),
       sector: z.string(),
       ask: z.string(),
+      riskFlags: z.optional(z.array(z.string())),
       investmentStage: z.enum([
         BusinessInvestmentStage.PRE_SEED,
         BusinessInvestmentStage.SEED,
@@ -358,7 +379,7 @@ Here is the pitch transcription, extract business information: ${transcription}`
         },
       ],
       config: {
-        temperature: 0.7,
+        temperature: 0.8,
       },
       output: {
         schema: responseSchema,

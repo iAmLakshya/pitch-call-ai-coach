@@ -8,6 +8,7 @@ import { ReportsRepository } from './reports.repository';
 import { ReportsProvider } from './reports.provider';
 import { LLMModule } from '../core/llm/llm.module';
 import { TranscriptionsModule } from '../transcriptions/transcriptions.module';
+import { BusinessProfilesModule } from '../businessProfiles/business-profiles.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { TranscriptionsModule } from '../transcriptions/transcriptions.module';
     RubricsModule,
     LLMModule,
     TranscriptionsModule,
+    BusinessProfilesModule,
   ],
   controllers: [ReportsController],
   providers: [ReportsProvider, ReportsRepository, ReportsService],

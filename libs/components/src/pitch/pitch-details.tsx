@@ -2,7 +2,7 @@ import { useCall, useReport } from '@/hooks';
 import { ReportStatus, RubricItemEvaluationStatus } from '@/types';
 import { Card } from '@/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/tabs';
-import { CheckCircle2Icon, Loader2Icon, XCircleIcon } from 'lucide-react';
+import { CheckCircle2Icon, Loader2Icon } from 'lucide-react';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { PitchFeedbacks } from './pitch-feedbacks';

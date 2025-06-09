@@ -3,7 +3,6 @@ import {
   IsDate,
   IsEnum,
   IsNotEmpty,
-  IsObject,
   IsOptional,
   IsString,
 } from '@nestjs/class-validator';
@@ -13,6 +12,9 @@ export class CreateCallDto {
   agentId: string;
   @IsString()
   userId: string;
+
+  @IsString()
+  businessProfileId: string;
 }
 
 export class CreateCallEventDto {

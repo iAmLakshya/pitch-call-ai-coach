@@ -37,9 +37,9 @@ const RenderAuthView = () => {
       <div className="grid gap-6">
         <div className="flex flex-col gap-4">
           {/* <ContinueWithLinkedIn /> */}
-          <ContinueWithGoogle />
+          {/* <ContinueWithGoogle /> */}
         </div>
-        <DividerWithLabel label="Or" />
+        {/* <DividerWithLabel label="Or" /> */}
         <LoginWithEmailOrPhoneNumber />
       </div>
     );
@@ -49,9 +49,9 @@ const RenderAuthView = () => {
       <div className="grid gap-6">
         <div className="flex flex-col gap-4">
           {/* <ContinueWithLinkedIn /> */}
-          <ContinueWithGoogle />
+          {/* <ContinueWithGoogle /> */}
         </div>
-        <DividerWithLabel label="Or" />
+        {/* <DividerWithLabel label="Or" /> */}
         <UserRegistrationForm />
       </div>
     );
@@ -62,9 +62,9 @@ const RenderAuthView = () => {
       <div className="grid gap-6">
         <div className="flex flex-col gap-4">
           {/* <ContinueWithLinkedIn /> */}
-          <ContinueWithGoogle />
+          {/* <ContinueWithGoogle /> */}
         </div>
-        <DividerWithLabel label="Or" />
+        {/* <DividerWithLabel label="Or" /> */}
         <LoginWithEmailPassword />
       </div>
     );

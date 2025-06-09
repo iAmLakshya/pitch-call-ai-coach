@@ -19,8 +19,8 @@ import {
 
 export class RubricItemScoreReferenceDto {
   @IsInt()
-  @Min(1)
-  @Max(10)
+  @Min(0)
+  // @Max(10)
   score: number;
 
   @IsString()

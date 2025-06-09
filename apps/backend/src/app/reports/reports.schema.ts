@@ -1,7 +1,7 @@
 import {
   BusinessInvestmentStage,
   Report,
-  ReportBusinessProfile,
+  ReportBusinessOverview,
   ReportStatus,
   ReportType,
   RubricItemEvaluated,
@@ -13,11 +13,13 @@ import { createSchema } from '../core/database/base.schema';
 import { DatabaseModel } from '../core/database/database.models';
 import { RubricItemEvaluatedModel } from '../rubrics/rubrics.schema';
 
-export class ReportBusinessProfileModel implements ReportBusinessProfile {
+export class ReportBusinessOverviewModel implements ReportBusinessOverview {
   @Prop({ required: true, type: String })
   name: string;
   @Prop({ required: true, type: String })
   description: string;
+  @Prop({ required: true, type: [String] })
+  riskFlags: string[];
   @Prop({ required: true, type: String })
   sector: string;
   @Prop({ required: true, type: String })
@@ -49,8 +51,8 @@ export class ReportModel extends BaseModel implements Report {
   @Prop({ required: true, type: [RubricItemEvaluatedModel] })
   evaluatedItems: RubricItemEvaluated[];
 
-  @Prop({ required: true, type: ReportBusinessProfileModel })
-  businessProfile: ReportBusinessProfile;
+  @Prop({ required: true, type: ReportBusinessOverviewModel })
+  businessOverview: ReportBusinessOverview;
 
   @Prop({ required: true, enum: ReportStatus, type: String })
   status: ReportStatus;
@@ -75,6 +77,13 @@ export class ReportModel extends BaseModel implements Report {
     index: true,
   })
   agentId?: string;
+
+  @Prop({
+    type: mongoose.Schema.Types.ObjectId,
+    ref: DatabaseModel.businessProfiles,
+    index: true,
+  })
+  businessProfileId?: string;
 }
 
 export type ReportDocument = ReportModel & Document;

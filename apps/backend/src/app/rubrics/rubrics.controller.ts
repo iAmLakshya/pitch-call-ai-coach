@@ -2,6 +2,7 @@ import { Body, Controller, Get, Patch, Post, Query } from '@nestjs/common';
 import { RubricsService } from './rubrics.service';
 import { PaginationRequest } from '@/types';
 import { CreateRubricDto } from './rubrics.dto';
+import { Public } from '../auth/decorators/public.decorator';
 
 @Controller('/rubrics')
 export class RubricsController {
@@ -18,6 +19,7 @@ export class RubricsController {
   }
 
   @Post('/')
+  @Public()
   public async createRubric(@Body() body: CreateRubricDto) {
     return this.rubricsService.createRubric(body);
   }

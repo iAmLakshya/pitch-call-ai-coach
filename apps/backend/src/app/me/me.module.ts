@@ -9,6 +9,8 @@ import { MeReportsController } from './controllers/me-reports.controller';
 import { MeController } from './controllers/me.controller';
 import { AnalyticsModule } from '../analytics/analytics.module';
 import { MeAnalyticsController } from './controllers/me-analytics.controller';
+import { BusinessProfilesModule } from '../businessProfiles/business-profiles.module';
+import { MeBusinessProfilesController } from './controllers/me-business-profiles.controller';
 
 @Module({
   imports: [
@@ -18,12 +20,14 @@ import { MeAnalyticsController } from './controllers/me-analytics.controller';
     ReportsModule,
     TranscriptionsModule,
     AnalyticsModule,
+    BusinessProfilesModule,
   ],
   controllers: [
     MeCallsController,
     MeController,
     MeReportsController,
     MeAnalyticsController,
+    MeBusinessProfilesController,
   ],
 })
 export class MeModule {}

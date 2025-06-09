@@ -30,6 +30,7 @@ export enum CallPlatform {
 export interface Call extends BaseEntity {
   agentId: string;
   userId: string;
+  businessProfileId: string | null;
   platform: CallPlatform;
 
   serviceProvider?: CallServiceProvider;

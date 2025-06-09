@@ -13,7 +13,7 @@ export const DashboardWeeklyKPI = () => {
         label="Points"
         loading={loading}
         value={`${data?.callScoreDelta > 0 ? '+' : ''}${
-          data?.callScoreDelta || '0'
+          Math.min(data?.callScoreDelta, 0) || '0'
         }`}
         className="flex-1"
       />
@@ -23,12 +23,12 @@ export const DashboardWeeklyKPI = () => {
         value={data?.totalCallsThisWeek || '0'}
         className="flex-1"
       />
-      <KpiItem
+      {/* <KpiItem
         label="Insights"
         loading={loading}
         value={'0'}
         className="flex-1"
-      />
+      /> */}
     </div>
   );
 };

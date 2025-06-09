@@ -10,7 +10,7 @@ const header_values: {
 } = {
   [AuthFormView.LOGIN]: {
     title: 'Sign in',
-    description: 'Please enter your email address or phone number to login.',
+    description: 'Please enter your email address to login.',
   },
   [AuthFormView.REGISTER]: {
     title: 'Create an account',

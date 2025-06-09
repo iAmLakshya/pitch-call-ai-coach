@@ -11,6 +11,7 @@ import {
 } from '@/types';
 import {
   BadRequestException,
+  ForbiddenException,
   forwardRef,
   Inject,
   Injectable,
@@ -22,6 +23,7 @@ import { UsersService } from '../users/users.service';
 import { CreateCallDto, CreateCallEventDto, UpdateCallDto } from './calls.dto';
 import { CallsRepository } from './calls.repository';
 import { ReportsService } from '../reports/reports.service';
+import { BusinessProfilesService } from '../businessProfiles/business-profiles.service';
 
 @Injectable()
 export class CallsService {
@@ -31,7 +33,10 @@ export class CallsService {
     private readonly usersService: UsersService,
     private readonly callPlatformService: PipecatCloudProvider,
     @Inject(forwardRef(() => ReportsService))
-    private readonly reportsService: ReportsService
+    private readonly reportsService: ReportsService,
+
+    @Inject(forwardRef(() => BusinessProfilesService))
+    private readonly businessProfileService: BusinessProfilesService
   ) {}
 
   public async createCall(payload: CreateCallDto): Promise<Call> {
@@ -45,9 +50,24 @@ export class CallsService {
     if (user?.status !== UserStatus.ACTIVE)
       throw new BadRequestException('User is not active');
 
+    let businessProfileId = null;
+    if (payload.businessProfileId) {
+      const businessProfile =
+        await this.businessProfileService.getBusinessProfile(
+          payload.businessProfileId
+        );
+
+      if (businessProfile.userId.toString() !== user.id)
+        throw new ForbiddenException(
+          'Business profile does not belong to user'
+        );
+      businessProfileId = businessProfile.id;
+    }
+
     const call = await this.callsRepository.create({
       agentId: payload.agentId,
       userId: payload.userId,
+      businessProfileId,
       platform: CallPlatform.WEB,
       status: CallStatus.PENDING,
       events: [],
@@ -111,7 +131,7 @@ export class CallsService {
       // Initiate report generation
       const report = await this.reportsService.generateReport({
         callId,
-        rubricId: `6828e03487532100febba602`,
+        rubricId: `68472db659a9ecca9b2f037a`,
       });
 
       console.log('report generated', report.id);
@@ -148,6 +168,23 @@ export class CallsService {
 
   public async RTVICallAction(callId: string, payload): Promise<void> {
     console.log(callId, payload);
+    return;
+  }
+
+  public async deleteCall(callId: string): Promise<any> {
+    const call = await this.callsRepository.findById(callId);
+    if (call?.reportId) await this.reportsService.deleteReport(callId);
+    return this.callsRepository.delete(callId);
+  }
+
+  public async deleteAllCallsByBusinessProfileId(
+    businessProfileId: string
+  ): Promise<any> {
+    const calls = await this.callsRepository.findAll({ businessProfileId });
+    for (const call of calls) {
+      if (call?.reportId) await this.reportsService.deleteReport(call.id);
+      await this.callsRepository.delete(call.id);
+    }
     return;
   }
 }

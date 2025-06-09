@@ -1,12 +1,12 @@
 import { useApi } from '@/hooks/use-api';
-import { HttpMethod, Report } from '@/types';
+import { HttpMethod, Report, UserReportResponse } from '@/types';
 import { createContext } from 'react';
 
 interface ReportContextProps {
   reportId?: string;
-  report?: Report | null;
+  report?: UserReportResponse | null;
   loading?: boolean;
-  refresh?: () => Promise<Report>;
+  refresh?: () => Promise<UserReportResponse>;
 }
 export const ReportContext = createContext<ReportContextProps>({});
 
@@ -19,9 +19,13 @@ export const ReportProvider = ({ children, reportId }: ReportProviderProps) => {
     data: report,
     loading,
     execute: refresh,
-  } = useApi<any, Report>(`/me/reports/${reportId}`, HttpMethod.GET, {
-    autoFetch: true,
-  });
+  } = useApi<any, UserReportResponse>(
+    `/me/reports/${reportId}`,
+    HttpMethod.GET,
+    {
+      autoFetch: true,
+    }
+  );
 
   return (
     <ReportContext.Provider value={{ reportId, report, refresh, loading }}>

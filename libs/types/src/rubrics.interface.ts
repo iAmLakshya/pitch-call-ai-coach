@@ -34,6 +34,10 @@ export interface RubricItemEvaluated extends RubricItem {
 }
 export interface Rubric extends BaseEntity {
   items: RubricItem[];
+  // riskModifierSlabs:{
+  //   flag:string;
+  //   deduction:number;
+  // }[]
   version: string;
   title: string;
   description?: string;

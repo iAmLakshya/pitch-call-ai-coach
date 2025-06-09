@@ -8,9 +8,11 @@ import { UsersModule } from '../users/users.module';
 import { AgentsModule } from '../agents/agents.module';
 import { PipecatModule } from '../core/external/pipecat/pipecat.module';
 import { ReportsModule } from '../reports/reports.module';
+import { BusinessProfilesModule } from '../businessProfiles/business-profiles.module';
 
 @Module({
   imports: [
+    forwardRef(() => BusinessProfilesModule),
     forwardRef(() => ReportsModule),
     TranscriptionsModule,
     UsersModule,

@@ -1,5 +1,8 @@
 import { BaseEntity } from './base.interface';
-import { BusinessInvestmentStage } from './business-profile.interface';
+import {
+  BusinessInvestmentStage,
+  BusinessProfile,
+} from './business-profile.interface';
 import { RubricItemEvaluated } from './rubrics.interface';
 
 export enum ReportType {
@@ -13,11 +16,12 @@ export enum ReportStatus {
   COMPLETED = 'completed',
 }
 
-export interface ReportBusinessProfile {
+export interface ReportBusinessOverview {
   name: string;
   description: string;
   sector: string;
   ask: string;
+  riskFlags: string[];
   investmentStage: BusinessInvestmentStage;
 }
 export interface Report extends BaseEntity {
@@ -30,8 +34,9 @@ export interface Report extends BaseEntity {
   evaluatedItems: RubricItemEvaluated[];
   status: ReportStatus;
 
-  businessProfile: ReportBusinessProfile;
+  businessOverview: ReportBusinessOverview;
 
+  businessProfileId?: string;
   userId?: string;
   callId?: string;
   agentId?: string;
@@ -40,4 +45,8 @@ export interface Report extends BaseEntity {
 export interface GenerateReportRequest {
   callId: string;
   rubricId: string;
+}
+
+export interface UserReportResponse extends Report {
+  businessProfile?: BusinessProfile;
 }

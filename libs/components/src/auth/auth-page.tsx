@@ -24,14 +24,14 @@ export const AuthPageLayout = ({ children }: AuthPageProps) => {
 
           <div className="flex-1 flex flex-col justify-center items-center text-gray-800">
             <div className=" flex-1 flex flex-col justify-center items-center">
-              <Image
+              {/* <Image
                 alt="avatar"
                 width={100}
                 height={100}
                 src={
                   'https://firebasestorage.googleapis.com/v0/b/pitchtovc.firebasestorage.app/o/public%2Fassets%2Fpitchtovc-avatar.png?alt=media&token=59a552ca-e4d6-4042-a4f3-cd939ad64e11'
                 }
-              />
+              /> */}
               <p className="text-2xl font-semibold mb-1">
                 Your pitch, smarter.
               </p>

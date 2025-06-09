@@ -11,6 +11,7 @@ import { RubricsModule } from './rubrics/rubrics.module';
 import { TranscriptionsModule } from './transcriptions/transcriptions.module';
 import { UsersModule } from './users/users.module';
 import { VerificationRequestsModule } from './verificationRequests/verification-requests.module';
+import { BusinessProfilesModule } from './businessProfiles/business-profiles.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { VerificationRequestsModule } from './verificationRequests/verification-
     MeModule,
     RubricsModule,
     ReportsModule,
+    BusinessProfilesModule,
   ],
 })
 export class AppModule {}
