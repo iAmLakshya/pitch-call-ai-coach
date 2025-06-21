@@ -139,7 +139,7 @@ async def main(room_url: str, token: str, body: dict):
             audio_out_sample_rate=24000,
             audio_out_enabled=True,
             vad_enabled=True,
-            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=1)),
+            vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=0.9)),
             vad_audio_passthrough=True,
         ),
     )

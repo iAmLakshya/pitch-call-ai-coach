@@ -1,0 +1,7 @@
+agent_name = "agent-v2-staging"
+image = "europe-west4-docker.pkg.dev/pitchtovc/pipecat-agents/agent_v2:staging"
+secret_set = "staging"
+image_credentials = "gar-access"
+
+[scaling]
+	min_agents = 0
