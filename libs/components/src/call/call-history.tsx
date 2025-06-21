@@ -80,7 +80,7 @@ export const CallItem = ({ call, className, ...props }: CallItemProps) => {
           </div>
 
           <div>
-            {call?.score ? (
+            {typeof call?.score === 'number' ? (
               <span
                 className="text-xs px-2 py-0.5 text-white rounded-full"
                 style={{ backgroundColor: scoreColor }}

@@ -89,7 +89,6 @@ export const BusinessProfileForm = ({
       toast.error(
         err?.message || 'There was an issue creating your business profile'
       );
-    } finally {
       setLoading(false);
       form.reset();
     }
