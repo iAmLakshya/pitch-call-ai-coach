@@ -1,6 +1,7 @@
 import { IAuthProvider } from '@/types';
 import { Injectable, NotImplementedException } from '@nestjs/common';
 import { FirebaseService } from './firebase.service';
+import { UserRecord } from 'firebase-admin/lib/auth/user-record';
 
 @Injectable()
 export class FirebaseAuthProvider implements IAuthProvider {
@@ -69,6 +70,18 @@ export class FirebaseAuthProvider implements IAuthProvider {
     }
   }
 
+  async findUserByPhoneNumber(email: string): Promise<any> {
+    try {
+      const userRecord = await this.firebaseService
+        .getAuth()
+        .getUserByPhoneNumber(email);
+
+      return this.mapFirebaseUserToAppUser(userRecord);
+    } catch (error) {
+      return null;
+    }
+  }
+
   async findUserById(id: string): Promise<any> {
     try {
       const userRecord = await this.firebaseService.getAuth().getUser(id);
@@ -116,10 +129,16 @@ export class FirebaseAuthProvider implements IAuthProvider {
     await this.firebaseService.getAuth().deleteUser(id);
   }
 
-  private mapFirebaseUserToAppUser(userRecord: any): any {
+  private mapFirebaseUserToAppUser(userRecord: UserRecord): any {
+    const nameParts = userRecord.displayName?.split(' ') || [];
     return {
       id: userRecord.uid,
       email: userRecord.email,
+      phoneNumber: userRecord.phoneNumber,
+      name: {
+        first: nameParts.length > 1 ? nameParts[0] : '',
+        last: nameParts[nameParts.length - 1],
+      },
       roles: userRecord.customClaims?.roles || [],
       permissions: userRecord.customClaims?.permissions || [],
       metadata: {

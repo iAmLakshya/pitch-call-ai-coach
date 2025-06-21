@@ -9,6 +9,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { FirebaseAuthProvider } from '../core/external/firebase/firebase-auth.provider';
 import { CreateUserDto } from './users.dto';
 import { UsersRepository } from './users.repository';
+import mongoose from 'mongoose';
 
 @Injectable()
 export class UsersService {
@@ -66,11 +67,29 @@ export class UsersService {
     identifier: string,
     type: IdentifierType
   ): Promise<User | null> {
-    const user = await this.usersRepository.findUserByEmailOrPhoneNumber(
-      identifier
-    );
+    let user = null;
+    user = await this.usersRepository.findUserByEmailOrPhoneNumber(identifier);
     if (!user) {
-      return null;
+      // Check if user exists in the identity provider
+      // NOTE: this is an hack to support multi env in single firebase project, I could not setup staging firebase project due to org policy constraints
+      let userIdentity = null;
+      userIdentity = await this.authService.findUserByEmail(identifier);
+      if (!userIdentity) {
+        userIdentity = await this.authService.findUserByPhoneNumber(identifier);
+      }
+
+      if (userIdentity) {
+        // create user based on already registered identity
+        user = await this.usersRepository.create({
+          _id: mongoose.mongo.ObjectId.createFromHexString(userIdentity.id),
+          name: userIdentity.name,
+          email: userIdentity.email,
+          phoneNumber: userIdentity.phoneNumber,
+          isEmailVerified: false,
+          linkedAccounts: [],
+          status: UserStatus.ACTIVE,
+        } as any);
+      }
     }
     return user;
   }
