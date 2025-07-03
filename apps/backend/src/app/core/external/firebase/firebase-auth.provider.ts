@@ -43,7 +43,6 @@ export class FirebaseAuthProvider implements IAuthProvider {
     displayName: string;
     phoneNumber?: string;
   }): Promise<any> {
-    console.log(password);
     const userRecord = await this.firebaseService.getAuth().createUser({
       uid: id,
       email,
