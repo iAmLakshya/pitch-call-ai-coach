@@ -1,20 +1,58 @@
-# Nx Next.js Tailwind v4 ShadCN Boilerplate
+# AI Coach
 
-This is a minimal boilerplate for a modern web app using Nx, Nest.js, Next.js, Tailwind CSS v4, and shadcn/ui.
+AI-powered coaching platform with real-time voice conversations.
 
-## Features
-- **Nx**: Monorepo support for scalable project management.
-- **Nest.js**: Framework designed for building scalable server-side applications.
-- **Next.js**: Server-side rendering and static site generation.
-- **Tailwind CSS v4**: Utility-first CSS framework with JIT mode.
-- **ShadCN/UI**: Prebuilt UI components for faster development.
+## Tech Stack
+
+- **Frontend**: Next.js, Tailwind CSS v4, shadcn/ui
+- **Backend**: Nest.js
+- **Voice Agents**: Pipecat (Python)
+- **Infrastructure**: Firebase, Google Cloud
+- **Monorepo**: Nx
+
+## Project Structure
+
+```
+├── apps/
+│   ├── frontend/          # Next.js web application
+│   └── backend/           # Nest.js API server
+├── libs/
+│   ├── components/        # Shared React components
+│   ├── constants/         # Shared constants
+│   ├── contexts/          # React contexts
+│   ├── types/             # TypeScript types
+│   ├── ui/                # UI components (shadcn)
+│   └── utils/             # Utility functions
+└── pipecatVoiceAgents/    # Python voice agents
+    ├── agentV1/
+    ├── agentV2/
+    └── agentV2-staging/
+```
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js (latest LTS recommended)
-- pnpm (recommended) or npm/yarn
+
+- Node.js (latest LTS)
+- pnpm
+- Python 3.13+ (for voice agents)
+
+### Installation
+
+```bash
+pnpm install
+```
+
+### Development
+
+```bash
+# Run frontend
+pnpm nx serve frontend
+
+# Run backend
+pnpm nx serve backend
+```
 
 ## License
-MIT
 
+MIT
